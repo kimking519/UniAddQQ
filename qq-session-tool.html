@@ -6,7 +6,7 @@
 <title>QQ 临时会话工具</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -100,8 +100,10 @@
   /* Header */
   .header {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: center;
+    gap: 12px;
     margin-bottom: 32px;
     padding-bottom: 24px;
     border-bottom: 1px solid var(--border);
@@ -200,6 +202,55 @@
     font-size: 14px;
     color: var(--text2);
     margin-top: 8px;
+  }
+
+  /* Page Age Badge (inline in header) */
+  .page-age-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    padding: 7px 14px;
+    border-radius: 100px;
+    background: linear-gradient(135deg, rgba(59,130,246,0.28), rgba(168,85,247,0.28), rgba(245,158,11,0.25));
+    border: 2px solid rgba(96,165,250,0.6);
+    box-shadow: 0 0 18px rgba(59,130,246,0.35);
+    white-space: nowrap;
+    animation: pageAgeGlow 3s ease-in-out infinite;
+  }
+
+  .page-age-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .page-age-value {
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+    color: #fbbf24;
+    text-shadow: 0 0 10px rgba(251,191,36,0.45);
+  }
+
+  [data-theme="light"] .page-age-value {
+    color: #b45309;
+    text-shadow: none;
+  }
+
+  .page-age-value .unit {
+    font-size: 12px;
+    margin: 0 5px 0 1px;
+    color: var(--text2);
+    text-shadow: none;
+  }
+
+  @keyframes pageAgeGlow {
+    0%, 100% { box-shadow: 0 0 14px rgba(59,130,246,0.3); }
+    50% { box-shadow: 0 0 24px rgba(168,85,247,0.5); }
   }
 
   /* Panels */
@@ -543,6 +594,9 @@
     min-height: 40px;
   }
 
+  .failed-qq-item.clickable-fail { cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .failed-qq-item .fail-why { font-family: var(--font); font-size: 11px; font-weight: 400; color: #b45309; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  [data-theme="light"] .failed-qq-item .fail-why { color: #92400e; }
   .failed-qq-item {
     font-family: var(--mono);
     font-size: 13px;
@@ -834,9 +888,584 @@
     .header h1 { font-size: 20px; }
     .modal { padding: 20px; }
   }
+
+  /* Result Archive */
+  .archive-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .archive-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .archive-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .archive-toolbar input[type="text"] {
+    flex: 1;
+    min-width: 180px;
+    width: auto;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .archive-group {
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    background: var(--bg3);
+    overflow: hidden;
+  }
+  .archive-group-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+  .archive-group-summary::-webkit-details-marker { display: none; }
+  .archive-group-model {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--primary);
+    font-family: var(--mono);
+    word-break: break-all;
+  }
+  .archive-group-meta {
+    font-size: 12px;
+    color: var(--text3);
+    margin-left: 8px;
+    font-family: var(--font);
+  }
+  .archive-items { border-top: 1px solid var(--border); }
+  .archive-item {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .archive-item:last-child { border-bottom: none; }
+  .archive-item-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .archive-item-time { font-family: var(--mono); color: var(--text2); }
+  .archive-item-stats { color: var(--text3); margin-top: 4px; }
+  .archive-item-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .archive-item-actions .btn {
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 6px;
+  }
+  .archive-empty {
+    font-size: 13px;
+    color: var(--text3);
+    text-align: center;
+    padding: 12px 0;
+  }
+
+  /* ==================== 金蓝（午夜藏蓝 + 香槟金线菱形）主题与 2:1 双栏布局 ==================== */
+  :root, [data-theme="dark"] {
+    --bg: #0a1430;
+    --bg2: #101e40;
+    --bg3: #172852;
+    --bg4: #1f3466;
+    --border: rgba(213, 186, 124, 0.15);
+    --border2: rgba(213, 186, 124, 0.28);
+    --border3: rgba(213, 186, 124, 0.48);
+    --primary: #d6b878;
+    --primary-hover: #ecd59d;
+    --primary-glow: rgba(213, 186, 124, 0.12);
+    --primary-glow-strong: rgba(213, 186, 124, 0.24);
+    --text: #f6f8fd;
+    --text2: #c6d0e8;
+    --text3: #8e9cc0;
+    --font: 'Manrope', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+    --gold-grad: linear-gradient(135deg, #f2e2b8 0%, #d6b878 52%, #b7924a 100%);
+    --gold-btn-hover: linear-gradient(135deg, #f9edc9 0%, #e3c889 52%, #c5a15a 100%);
+    --navy-grad: linear-gradient(135deg, #101e40 0%, #1d3568 100%);
+    --shadow-glow: 0 8px 26px rgba(213, 186, 120, 0.20);
+    --card-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0) 65%), rgba(16, 30, 64, 0.94);
+    --body-glow: radial-gradient(ellipse 48% 52% at 50% 40%, rgba(74, 88, 128, 0.40) 0%, rgba(28, 44, 88, 0.22) 48%, rgba(10, 20, 48, 0) 100%), linear-gradient(180deg, #0d1b3d 0%, #0a1430 55%, #091227 100%);
+  }
+
+  [data-theme="light"] {
+    --bg: #f5f6fb;
+    --bg2: #ffffff;
+    --bg3: #f1f4fa;
+    --bg4: #e6ecf7;
+    --border: rgba(16, 32, 72, 0.09);
+    --border2: rgba(186, 146, 66, 0.30);
+    --border3: rgba(186, 146, 66, 0.50);
+    --primary: #8a651c;
+    --primary-hover: #6e4f13;
+    --primary-glow: rgba(186, 146, 66, 0.10);
+    --primary-glow-strong: rgba(16, 32, 72, 0.14);
+    --text: #0b1936;
+    --text2: #25395d;
+    --text3: #475d82;
+    --gold-grad: linear-gradient(135deg, #101e40 0%, #1d3568 100%);
+    --gold-btn-hover: linear-gradient(135deg, #1b3368 0%, #2a4a8c 100%);
+    --shadow-glow: 0 8px 24px rgba(16, 32, 72, 0.16);
+    --shadow-md: 0 4px 14px rgba(16, 32, 72, 0.06);
+    --shadow-lg: 0 12px 30px rgba(16, 32, 72, 0.10);
+    --card-bg: #ffffff;
+    --body-glow: radial-gradient(ellipse 75% 45% at 50% -8%, rgba(213, 186, 124, 0.18), transparent 70%);
+  }
+
+  body {
+    background-color: var(--bg);
+    background-image: var(--body-glow);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+
+  .star-sparks {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .star-sparks span {
+    position: absolute;
+    background: linear-gradient(135deg, #f3e3b8, #d5b878);
+    clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
+    opacity: 0.26;
+    animation: sparkTwinkle 6s ease-in-out infinite;
+  }
+  .star-sparks span:nth-child(1) { left: 3.5%; top: 22%; width: 30px; height: 30px; opacity: 0.13; animation-delay: 0s; }
+  .star-sparks span:nth-child(2) { left: 8.5%; top: 16%; width: 17px; height: 17px; opacity: 0.42; animation-delay: 1.4s; }
+  .star-sparks span:nth-child(3) { left: 13%; top: 56%; width: 12px; height: 12px; opacity: 0.32; animation-delay: 2.6s; }
+  .star-sparks span:nth-child(4) { left: 4.5%; top: 68%; width: 14px; height: 14px; opacity: 0.30; animation-delay: 3.3s; }
+  .star-sparks span:nth-child(5) { right: 6.5%; top: 18%; width: 18px; height: 18px; opacity: 0.42; animation-delay: 0.9s; }
+  .star-sparks span:nth-child(6) { right: 3%; top: 24%; width: 34px; height: 34px; opacity: 0.12; animation-delay: 2.1s; }
+  .star-sparks span:nth-child(7) { right: 11%; top: 66%; width: 13px; height: 13px; opacity: 0.28; animation-delay: 4.1s; }
+  .star-sparks span:nth-child(8) { right: 23%; top: 21%; width: 8px; height: 8px; opacity: 0.45; animation-delay: 1.9s; }
+  @keyframes sparkTwinkle {
+    0%, 100% { transform: scale(1); opacity: 0.20; }
+    50% { transform: scale(1.16); opacity: 0.46; }
+  }
+  [data-theme="light"] .star-sparks span { opacity: 0.06; }
+
+  .app { position: relative; z-index: 1; max-width: 1340px; padding: 26px 32px 48px; }
+
+  .header {
+    position: relative;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(213, 186, 124, 0.36);
+    flex-wrap: nowrap;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -5px;
+    transform: translateX(-50%) rotate(45deg);
+    width: 9px;
+    height: 9px;
+    background: linear-gradient(135deg, #f6e7bf 0%, #d2b16e 100%);
+    box-shadow: 0 0 12px rgba(213, 186, 120, 0.55);
+  }
+  [data-theme="light"] .header { border-bottom-color: rgba(186, 146, 66, 0.34); }
+
+  .header-content { flex: 1 1 auto; }
+  .header h1 em {
+    font-family: 'Noto Serif SC', 'Songti SC', serif;
+    font-size: 31px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    background: linear-gradient(135deg, #f7e8be 0%, #d6b878 52%, #b58f47 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  [data-theme="light"] .header h1 em {
+    background: linear-gradient(135deg, #0f1d3d 0%, #1e3a72 65%, #9e7422 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .header-badge {
+    margin-bottom: 0;
+    background: rgba(213, 186, 124, 0.08);
+    border: 1px solid rgba(213, 186, 124, 0.30);
+    color: var(--primary);
+  }
+  [data-theme="light"] .header-badge { color: #7a5915; background: rgba(213, 186, 124, 0.14); }
+  .header-badge .dot { background: #d6b878; }
+
+  .page-age-banner {
+    margin-left: 12px;
+    background: rgba(16, 30, 64, 0.75);
+    border: 1px solid rgba(213, 186, 124, 0.34);
+    box-shadow: 0 0 18px rgba(16, 30, 64, 0.45);
+    animation: none;
+  }
+  [data-theme="light"] .page-age-banner { background: #f4f6fc; box-shadow: none; }
+  .page-age-title { color: var(--text2); font-size: 12px; }
+  .page-age-value { color: #ecd290; text-shadow: 0 0 12px rgba(236, 210, 144, 0.28); font-size: 18px; }
+  [data-theme="light"] .page-age-value { color: #8a5d10; }
+
+  .theme-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    margin-left: 10px;
+    background: rgba(16, 30, 64, 0.88);
+    border: 1px solid rgba(213, 186, 124, 0.28);
+    border-radius: 11px;
+    flex-shrink: 0;
+  }
+  [data-theme="light"] .theme-switcher { background: #f4f6fc; border-color: rgba(186, 146, 66, 0.32); }
+  .theme-mode-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: none;
+    background: transparent;
+    color: var(--text2);
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+    white-space: nowrap;
+  }
+  .theme-mode-btn:hover { color: var(--text); }
+  .theme-mode-btn.active {
+    background: var(--gold-grad);
+    color: #0a1430;
+    box-shadow: 0 2px 12px rgba(213, 186, 120, 0.26);
+  }
+  [data-theme="light"] .theme-mode-btn.active { color: #f2dca6; }
+
+  .bc-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(340px, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+  #archive-card .archive-toolbar { flex-wrap: wrap; }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+    box-shadow: 0 10px 28px rgba(4, 10, 26, 0.32);
+    backdrop-filter: blur(6px);
+  }
+  [data-theme="light"] .card {
+    border-color: rgba(16, 32, 72, 0.08);
+    border-top: 2px solid rgba(213, 186, 124, 0.50);
+    box-shadow: 0 4px 16px rgba(16, 32, 72, 0.05);
+    backdrop-filter: none;
+  }
+  .card:hover { border-color: var(--border2); }
+  .topmost-btn {
+    margin-left: 10px; min-height: 38px; padding: 6px 13px; border-radius: 11px;
+    font-family: var(--font); font-size: 12.5px; font-weight: 700; cursor: pointer;
+    background: rgba(16, 30, 64, 0.88); color: var(--text2);
+    border: 1px solid rgba(213, 186, 124, 0.30); white-space: nowrap; flex-shrink: 0;
+    transition: all .16s ease;
+  }
+  .topmost-btn:hover { border-color: #d6b878; color: var(--text); }
+  .topmost-btn.active {
+    background: var(--gold-grad); color: #0a1430; border-color: rgba(255, 236, 185, 0.55);
+    box-shadow: 0 2px 12px rgba(213, 186, 120, 0.28);
+  }
+  [data-theme="light"] .topmost-btn { background: #f4f6fc; border-color: rgba(186, 146, 66, 0.35); color: #25395d; }
+  [data-theme="light"] .topmost-btn.active { background: linear-gradient(135deg, #101e40, #1d3568); color: #f2dca6; border-color: rgba(213,186,124,0.6); }
+
+  .src-links-row { margin-top: 11px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .src-link-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 600;
+    text-decoration: none; line-height: 1.4;
+    background: rgba(213, 186, 124, 0.10); color: var(--primary);
+    border: 1px solid rgba(213, 186, 124, 0.38);
+    transition: all .15s ease;
+  }
+  .src-link-btn:hover { background: var(--gold-grad); color: #0a1430; border-color: #d6b878; text-decoration: none; }
+  [data-theme="light"] .src-link-btn { color: #0f1d3d; background: rgba(213, 186, 124, 0.18); border-color: rgba(186, 146, 66, 0.42); }
+  [data-theme="light"] .src-link-btn:hover { color: #f2dca6; background: linear-gradient(135deg, #101e40, #1d3568); }
+
+  .card-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 0.04em;
+    text-transform: none;
+  }
+  [data-theme="light"] #inquiry-card .card-label > span > span {
+    opacity: 1 !important;
+    color: var(--text2) !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+  }
+  [data-theme="light"] .task-name-empty { color: #475d82; font-style: normal; }
+  [data-theme="light"] .qq-list-sub { color: var(--text2); }
+  [data-theme="light"] .archive-empty,
+  [data-theme="light"] .archive-item-stats,
+  [data-theme="light"] .archive-group-meta,
+  [data-theme="light"] .stat-label { color: #3e5478; }
+
+  #task-label-card {
+    display: block;
+    border-left: 3px solid #d6b878;
+    border-color: var(--border2);
+    margin-bottom: 16px;
+  }
+  #task-label-card .task-label-header { color: var(--primary); font-size: 12px; }
+  .task-name { font-weight: 600; line-height: 1.5; word-break: break-all; }
+
+  #inquiry-card {
+    border-color: rgba(213, 186, 124, 0.34);
+    background: linear-gradient(135deg, rgba(213, 186, 124, 0.08), transparent 55%), var(--bg2);
+    margin-bottom: 16px;
+  }
+  [data-theme="light"] #inquiry-card {
+    background: linear-gradient(135deg, rgba(213, 186, 124, 0.12), rgba(255, 255, 255, 0.98) 65%), #ffffff;
+    border-color: rgba(186, 146, 66, 0.35);
+  }
+  #inquiry-card .card-label { color: var(--primary); }
+  #inquiry-text {
+    min-height: 76px !important;
+    font-size: 14px !important;
+    font-weight: 600;
+    line-height: 1.6 !important;
+    padding: 11px 13px !important;
+    border-color: rgba(213, 186, 124, 0.36) !important;
+    background: rgba(9, 19, 44, 0.72) !important;
+    color: #f6e6ba !important;
+  }
+  [data-theme="light"] #inquiry-text {
+    background: #f8faff !important;
+    color: #0b1936 !important;
+    border-color: rgba(186, 146, 66, 0.38) !important;
+  }
+  #inquiry-text:hover { border-color: var(--primary) !important; }
+  #inquiry-text:focus { border-color: var(--primary) !important; box-shadow: 0 0 0 3px var(--primary-glow-strong) !important; }
+  #inquiry-card .btn-ghost {
+    background: rgba(213, 186, 124, 0.10);
+    border-color: rgba(213, 186, 124, 0.38);
+    color: var(--primary);
+    font-weight: 700;
+  }
+  [data-theme="light"] #inquiry-card .btn-ghost { color: #7a5915; background: rgba(213, 186, 124, 0.14); }
+  #inquiry-card .btn-ghost:hover { background: rgba(213, 186, 124, 0.18); color: var(--primary); border-color: var(--primary); }
+
+  .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+  .setting-item { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--text2); font-weight: 500; }
+  .setting-item input[type="number"] { width: 100% !important; padding: 8px 11px; font-size: 13px; font-family: var(--mono); }
+  .setting-item .setting-inline { display: flex; align-items: center; gap: 6px; }
+  .setting-unit { font-size: 12px; color: var(--text3); flex-shrink: 0; }
+  .setting-checks { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px 18px; padding-top: 2px; }
+
+  input:focus, textarea:focus, select:focus { border-color: #d6b878; box-shadow: 0 0 0 3px rgba(213, 186, 124, 0.16); }
+  .checkbox-row input[type="checkbox"] { accent-color: #d6b878; }
+
+  .btn-primary {
+    background: var(--gold-grad);
+    color: #0a1430;
+    border: 1px solid rgba(255, 236, 185, 0.45);
+    font-weight: 700;
+  }
+  [data-theme="light"] .btn-primary { color: #f2dca6; border: 1px solid rgba(213, 186, 124, 0.6); }
+  .btn-primary:hover { background: var(--gold-btn-hover); box-shadow: var(--shadow-glow); }
+  .btn-action {
+    box-shadow: 0 8px 24px rgba(213, 186, 120, 0.20), 0 2px 6px rgba(4, 10, 26, 0.35);
+  }
+  .btn-action:hover {
+    box-shadow: 0 12px 32px rgba(213, 186, 120, 0.30), 0 2px 8px rgba(4, 10, 26, 0.40);
+  }
+  .btn-ghost { background: var(--bg3); color: var(--text2); }
+  .btn-ghost:hover { color: var(--text); border-color: var(--border3); background: var(--bg4); }
+
+  .progress-fill { background: linear-gradient(90deg, #b7924a, #ecd290) !important; }
+  .qq-avatar { background: rgba(213, 186, 124, 0.12); border-color: rgba(213, 186, 124, 0.30); color: var(--primary); }
+
+  .right-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .qq-count-hint {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text2);
+    font-family: var(--mono);
+    background: rgba(16, 30, 64, 0.85);
+    border: 1px solid rgba(213, 186, 124, 0.26);
+    padding: 5px 11px;
+    border-radius: 100px;
+  }
+  [data-theme="light"] .qq-count-hint { background: #f4f6fc; color: var(--text2); }
+  #bc-reset-btn {
+    border: 1px solid rgba(213, 186, 124, 0.36);
+    background: rgba(16, 30, 64, 0.85);
+    color: var(--primary);
+    font-weight: 600;
+    padding: 7px 16px;
+  }
+  [data-theme="light"] #bc-reset-btn { background: #ffffff; color: #0f1d3d; }
+  #bc-reset-btn:hover {
+    background: rgba(213, 186, 124, 0.16);
+    border-color: #d6b878;
+  }
+
+  .launch-btn-row { margin-top: 0; margin-bottom: 12px; }
+  #bc-start-btn { font-size: 15px; letter-spacing: 0.04em; padding: 13px 22px; border-radius: 11px; }
+
+  .qq-list-card { margin-bottom: 16px; }
+  .qq-list-sub { font-size: 11px; font-weight: 500; color: var(--text3); letter-spacing: 0; }
+  #bc-qq-list {
+    min-height: 240px;
+    font-family: var(--mono);
+    font-size: 13.5px;
+    line-height: 1.75;
+    letter-spacing: 0.02em;
+  }
+
+  /* 成功与无法发起列表之间拉大间距，号码芯片放大方便点击 */
+  #success-card { margin-bottom: 26px !important; }
+  #failed-list-card { margin-top: 26px !important; margin-bottom: 26px !important; padding: 20px 22px !important; border-radius: 14px !important; }
+  #success-qq-list { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)) !important; gap: 11px !important; max-height: 340px; }
+  .succ-qq-chip { min-height: 48px !important; padding: 12px 16px !important; font-size: 15px !important; border-radius: 11px !important; }
+  .failed-qq-list { gap: 12px !important; margin-top: 6px; }
+  .failed-qq-item.clickable-fail {
+    min-width: 150px; min-height: 62px; padding: 12px 16px !important;
+    font-size: 16px !important; border-radius: 11px !important; justify-content: center !important;
+  }
+  .failed-qq-item.clickable-fail b { font-size: 16px; letter-spacing: 0.02em; }
+  .failed-qq-item .fail-why { font-size: 11.5px !important; }
+
+  .seq-bar {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 14px; padding: 10px 12px; border-radius: 11px;
+    background: rgba(213, 186, 124, 0.07); border: 1px solid rgba(213, 186, 124, 0.24);
+  }
+  [data-theme="light"] .seq-bar { background: #f6f8fd; border-color: rgba(186, 146, 66, 0.28); }
+  .seq-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    min-height: 38px; padding: 8px 16px; border-radius: 9px;
+    font-family: var(--font); font-size: 13px; font-weight: 700; cursor: pointer;
+    transition: all .15s ease; white-space: nowrap;
+  }
+  .seq-btn-first { background: var(--bg3); color: var(--primary); border: 1px solid rgba(213, 186, 124, 0.42); }
+  .seq-btn-first:hover { border-color: var(--primary); background: rgba(213, 186, 124, 0.16); }
+  .seq-btn-next {
+    background: var(--gold-grad); color: #0a1430; border: 1px solid rgba(255, 236, 185, 0.5);
+    box-shadow: 0 4px 12px rgba(213, 186, 120, 0.20);
+  }
+  .seq-btn-next:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  [data-theme="light"] .seq-btn-next { color: #f2dca6; border-color: rgba(213, 186, 124, 0.6); }
+  [data-theme="light"] .seq-btn-first { color: #0f1d3d; background: #eef3fb; }
+  .seq-pos { margin-left: auto; font-size: 12px; font-family: var(--mono); color: var(--text2); }
+  .succ-qq-chip.is-current-seq { box-shadow: 0 0 0 2px #d6b878, 0 0 16px rgba(213, 186, 120, 0.28); border-color: #d6b878; opacity: 1; }
+  .failed-qq-item.is-current-seq { box-shadow: 0 0 0 2px #d6b878, 0 0 16px rgba(213, 186, 120, 0.25); }
+
+  #success-card { border-color: rgba(213, 186, 124, 0.28); }
+  #success-qq-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; max-height: 300px; overflow-y: auto; }
+  .succ-qq-chip {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px 10px; border-radius: 9px; cursor: pointer;
+    font-family: var(--mono); font-size: 13.5px; font-weight: 600;
+    background: rgba(213, 186, 124, 0.08); color: var(--text);
+    border: 1px solid rgba(213, 186, 124, 0.30);
+    transition: all .15s ease;
+  }
+  .succ-qq-chip:hover {
+    background: var(--gold-grad); color: #0a1430; border-color: #d6b878;
+    box-shadow: 0 4px 14px rgba(213, 186, 120, 0.24); transform: translateY(-1px);
+  }
+  [data-theme="light"] .succ-qq-chip { background: #f4f6fc; border-color: rgba(186, 146, 66, 0.32); color: #0b1936; }
+  [data-theme="light"] .succ-qq-chip:hover { background: linear-gradient(135deg, #101e40, #1d3568); color: #f2dca6; }
+  .succ-empty-tip { font-size: 12.5px; color: var(--text3); padding: 10px 0; }
+  .succ-qq-chip.is-opened { opacity: 0.82; border-style: dashed; border-color: rgba(34, 197, 94, 0.45); }
+  .succ-qq-chip .opened-tag, .fail-opened-tag {
+    font-size: 10px; font-weight: 700; color: #4ade80; background: rgba(34, 197, 94, 0.14);
+    border: 1px solid rgba(34, 197, 94, 0.35); padding: 1px 5px; border-radius: 5px; line-height: 1.3;
+  }
+  .succ-qq-chip:hover .opened-tag { color: #14532d; background: rgba(255, 255, 255, 0.88); border-color: rgba(20, 83, 45, 0.35); }
+  [data-theme="light"] .succ-qq-chip .opened-tag, [data-theme="light"] .fail-opened-tag {
+    color: #15803d; background: #dcfce7; border-color: rgba(22, 163, 74, 0.35);
+  }
+  .failed-qq-item.is-opened { border-style: dashed; opacity: 0.8; }
+  .fail-opened-tag { margin-top: 3px; font-size: 11px; padding: 2px 8px; }
+  .link-mini-btn {
+    background: transparent; border: 1px solid rgba(213, 186, 124, 0.3); color: var(--text2);
+    border-radius: 6px; font-size: 11px; padding: 2px 8px; cursor: pointer;
+  }
+  .link-mini-btn:hover { color: var(--primary); border-color: var(--primary); }
+
+  #progress-shell { margin-top: 4px; }
+  #progress-shell #bc-controls { min-height: 0 !important; margin-bottom: 0; }
+
+  [data-theme="light"] #preview-inq-tip { color: #0b1936 !important; background: rgba(213,186,124,0.20) !important; border-color: rgba(186,146,66,0.35) !important; }
+  #preview-inq-tip { color: #ecd290 !important; }
+
+  #archive-card { margin-bottom: 0; }
+  #archive-list { max-height: 480px; overflow-y: auto; }
+
+  @keyframes cardEnter {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .bc-col-left > .card:nth-child(1) { animation: cardEnter .32s cubic-bezier(.2,.7,.2,1) .02s both; }
+  .bc-col-left > .card:nth-child(2) { animation: cardEnter .32s cubic-bezier(.2,.7,.2,1) .07s both; }
+  .bc-col-left > .card:nth-child(3) { animation: cardEnter .32s cubic-bezier(.2,.7,.2,1) .12s both; }
+  .bc-col-right > .right-top-bar { animation: cardEnter .32s cubic-bezier(.2,.7,.2,1) .04s both; }
+  .bc-col-right > .launch-btn-row { animation: cardEnter .32s cubic-bezier(.2,.7,.2,1) .09s both; }
+  .bc-col-right > .card:nth-of-type(1) { animation: cardEnter .32s cubic-bezier(.2,.7,.2,1) .14s both; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .star-sparks span { animation: none !important; }
+  }
+
+  @media (max-width: 1060px) {
+    .app { padding: 20px 16px 40px; }
+    .header { flex-wrap: wrap; gap: 12px; }
+    .page-age-banner { margin-left: 0; }
+    .theme-switcher { margin-left: 0; }
+    .bc-layout { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .header h1 em { font-size: 25px; }
+    .header-badge { display: none; }
+    .settings-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
+<div class="star-sparks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 <div class="app">
 
   <div class="header">
@@ -844,111 +1473,192 @@
       <h1 style="margin-bottom:0;"><em>群发助手</em></h1>
       <div class="header-badge"><i class="dot"></i>QQ 工具箱 <em class="version">v1.4.0</em></div>
     </div>
-    <button class="theme-toggle" onclick="toggleTheme()" title="切换主题" aria-label="切换主题">
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="5"/>
-        <line x1="12" y1="1" x2="12" y2="3"/>
-        <line x1="12" y1="21" x2="12" y2="23"/>
-        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-        <line x1="1" y1="12" x2="3" y2="12"/>
-        <line x1="21" y1="12" x2="23" y2="12"/>
-        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-      </svg>
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-      </svg>
-    </button>
+    <div class="page-age-banner" role="timer" aria-live="off">
+      <span class="page-age-title">⏱️ 已创建</span>
+      <span class="page-age-value" id="page-age-value"></span>
+    </div>
+    <div class="theme-switcher" role="group" aria-label="主题模式选择">
+      <button type="button" class="theme-mode-btn" data-mode="system" onclick="setThemeMode('system')" title="跟随系统外观自动切换深浅色">◐ 跟随系统</button>
+      <button type="button" class="theme-mode-btn active" data-mode="dark" onclick="setThemeMode('dark')" title="深邃午夜蓝 + 香槟金金蓝主题">◆ 金蓝</button>
+      <button type="button" class="theme-mode-btn" data-mode="light" onclick="setThemeMode('light')" title="暖白香槟金浅色主题">☀ 浅色</button>
+    </div>
+    <button type="button" class="topmost-btn active" id="topmostToggleBtn" onclick="toggleWindowTopmost()" title="当前窗口置顶在最外层，点击取消置顶">📌 置顶中</button>
   </div>
 
   <!-- 群发消息 -->
   <div id="panel-broadcast">
-    <!-- 任务标签 -->
-    <div class="card task-label-card" id="task-label-card" style="display:none;">
-      <div class="task-label-header">📋 当前任务</div>
-      <div class="task-label-content">
-        <span class="task-name" id="task-name"></span>
-        <button class="btn btn-ghost btn-sm" onclick="editTaskLabel()">编辑</button>
-      </div>
-    </div>
+    <div class="bc-layout">
+      <!-- 左栏：任务与话术配置 -->
+      <div class="bc-col-left">
+        <div class="card task-label-card" id="task-label-card">
+          <div class="task-label-header">📋 当前任务</div>
+          <div class="task-label-content">
+            <span class="task-name task-name-empty" id="task-name">暂无任务（导入 QQ 后自动生成标题）</span>
+            <button class="btn btn-ghost btn-sm" onclick="editTaskLabel()">编辑</button>
+          </div>
+        <div class="src-links-row" id="search-source-links" style="display:none;"></div>
+        </div>
 
-    <div class="card">
-      <div class="card-label">QQ 号列表（每行一个）</div>
-      <textarea id="bc-qq-list" rows="8" placeholder="1234567890&#10;9876543210&#10;..."></textarea>
-    </div>
+        <div class="card" id="inquiry-card">
+          <div class="card-label" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <span>💬 询价语句 <span style="font-weight:500;font-size:11px;opacity:.8;">（双击文本直接复制）</span></span>
+            <button class="btn btn-ghost btn-sm" type="button" id="copy-inquiry-btn" onclick="copyInquiryText()">复制询价语句</button>
+          </div>
+          <textarea id="inquiry-text" rows="2" placeholder="你好，型号 | 品牌 | 数量 pcs，这个料有吗？" title="双击复制整句询价语句；也可直接编辑修改" style="width:100%;box-sizing:border-box;cursor:copy;resize:vertical;"></textarea>
+        </div>
 
-    <div class="card">
-      <div class="card-label">群发设置</div>
-      <div style="display:flex;flex-wrap:wrap;gap:16px;">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:14px;color:var(--text2);">每批发送数量</span>
-          <input type="number" id="bc-batch-size" value="10" min="1" max="100" style="width:80px;">
+        <div class="card" id="settings-card">
+          <div class="card-label" style="margin-bottom:12px;">⚙️ 群发设置</div>
+          <div class="settings-grid">
+            <div class="setting-item">
+              <span>每批发送数量</span>
+              <input type="number" id="bc-batch-size" value="10" min="1" max="100">
+            </div>
+            <div class="setting-item">
+              <span>弹窗停留时间</span>
+              <div class="setting-inline">
+                <input type="number" id="bc-stay-time" value="20" min="1" max="120">
+                <span class="setting-unit">秒</span>
+              </div>
+            </div>
+            <div class="setting-item">
+              <span>打开间隔（毫秒）</span>
+              <input type="number" id="bc-delay" value="1000" min="100" max="5000" step="100">
+            </div>
+            <div class="setting-item">
+              <span>每批之间间隔时间（秒）</span>
+              <input type="number" id="bc-auto-seq-interval" value="3" min="1" max="600" title="开启自动连续执行后，每批打开完之间等待的秒数（默认3秒）">
+            </div>
+            <div class="setting-item">
+              <span>会话打开方式</span>
+              <select id="bc-session-mode" style="padding:8px 10px;font-size:12.5px;" title="智能预检直开会先向企点官方网关核实每个 QQ 是否开通临时会话：未开通的直接列入下方无法发起列表、绝不弹网页；能发起的直接调起官方协议聊天窗口">
+                <option value="precheck">智能预检直开（推荐：准确判定+协议直开QQ）</option>
+                <option value="wpa3">wpa 网页 v3（也先预检过滤不可发起项）</option>
+                <option value="wpa1">wpa 网页备用格式（V1，先预检过滤）</option>
+                <option value="tencent">tencent 协议直拉本机 QQ</option>
+              </select>
+            </div>
+            <div class="setting-checks">
+              <div class="checkbox-row">
+                <input type="checkbox" id="bc-auto-close" checked>
+                <label for="bc-auto-close" class="checkbox-label">自动关闭窗口</label>
+              </div>
+              <div class="checkbox-row">
+                <input type="checkbox" id="bc-auto-collect-close">
+                <label for="bc-auto-collect-close" class="checkbox-label">继续时收集上批为待核查并关闭</label>
+              </div>
+              <div class="checkbox-row">
+                <input type="checkbox" id="bc-auto-copy-inquiry" checked>
+                <label for="bc-auto-copy-inquiry" class="checkbox-label">打开会话自动复制询价语句</label>
+              </div>
+              <div class="checkbox-row">
+                <input type="checkbox" id="bc-auto-seq-run" checked>
+                <label for="bc-auto-seq-run" class="checkbox-label" title="开启后确认第一批会按间隔时间自动连续执行后续批次，不再每批弹确认框">自动连续执行临时会话</label>
+              </div>
+            </div>
+          </div>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:14px;color:var(--text2);">弹窗停留时间</span>
-          <input type="number" id="bc-stay-time" value="20" min="1" max="120" style="width:80px;">
-          <span style="font-size:14px;color:var(--text3);">秒</span>
-        </div>
-        <div class="checkbox-row">
-          <input type="checkbox" id="bc-auto-close" checked>
-          <label for="bc-auto-close" class="checkbox-label">自动关闭窗口</label>
-        </div>
-        <div class="checkbox-row">
-          <input type="checkbox" id="bc-auto-collect-close">
-          <label for="bc-auto-collect-close" class="checkbox-label">继续时自动收集并关闭</label>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:14px;color:var(--text2);">打开间隔</span>
-          <input type="number" id="bc-delay" value="1000" min="100" max="5000" step="100" style="width:80px;">
-          <span style="font-size:14px;color:var(--text3);">毫秒</span>
-        </div>
-      </div>
-    </div>
 
-    <div class="btn-row" style="gap:8px;">
-      <button class="btn btn-primary btn-action" onclick="startBroadcast('session')" id="bc-start-btn" style="flex:1;">▶ 打开临时会话</button>
-    </div>
-    <div class="btn-row" style="gap:8px;margin-top:8px;">
-      <button class="btn btn-danger" onclick="closeAllOpenedWindows()" id="bc-close-btn" style="display:none;flex:1;">✕ 关闭所有窗口</button>
-      <button class="btn btn-warn" onclick="collectFailedQQs()" id="bc-collect-btn" style="display:none;flex:1;">收集失败</button>
-      <button class="btn btn-ghost" onclick="resetBroadcast()" id="bc-reset-btn" style="flex:1;">重置</button>
-    </div>
+        <div class="card" id="success-card">
+          <div class="card-label" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+            <span>✅ 已成功的 QQ <span style="font-weight:500;opacity:.85;font-size:11.5px;">（点击号码直接打开 QQ）</span></span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="qq-count-hint" id="success-qq-count" style="font-size:11.5px;padding:2px 8px;">0 个</span>
+              <button class="link-mini-btn" type="button" onclick="clearClickedMarks()" title="清除当前型号下 QQ 号码的「已打开」提示标记">清除标记</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="copy-success-qq-btn" onclick="copySuccessQQs()" style="padding:4px 9px;font-size:11.5px;">复制全部</button>
+            </div>
+          </div>
+          <div id="success-qq-list"><div class="succ-empty-tip">暂无成功打开的 QQ（会话窗口成功弹出后会自动列在这里）</div></div>
+        </div>
 
-    <!-- 失败列表区域 -->
-    <div class="failed-list-card" id="failed-list-card" style="display:none;">
-      <div class="failed-list-header">
-        <span class="failed-list-title">无法发起会话的 QQ</span>
-        <span class="failed-list-count" id="failed-count">0 个</span>
-      </div>
-      <div class="failed-qq-list" id="failed-qq-list">
-        <span class="failed-empty">暂无失败的 QQ</span>
-      </div>
-      <div class="btn-row" style="margin-top:12px;">
-        <button class="btn btn-ghost btn-sm" onclick="copyFailedQQs()" id="copy-failed-btn" style="flex:1;">复制全部</button>
-        <button class="btn btn-danger btn-sm" onclick="clearFailedList()" id="clear-failed-btn" style="flex:1;">清空列表</button>
-      </div>
-    </div>
+        <!-- 失败列表区域 -->
+        <div class="failed-list-card" id="failed-list-card" style="display:none;">
+          <div class="failed-list-header">
+            <span class="failed-list-title">无法发起会话 / 未打开的 QQ</span>
+            <span class="failed-list-count" id="failed-count">0 个</span>
+          </div>
+          <div style="font-size:11.5px;color:var(--text2);line-height:1.5;margin-bottom:10px;">
+            <b>单击 QQ 号复制并显示「已复制」标记</b>（复制不再打开窗口）；悬停可查看原因。右上角「<b>✕ 关闭所有窗口</b>」可一键关闭网页窗口。
+          </div>
+          <div class="failed-qq-list" id="failed-qq-list">
+            <span class="failed-empty">暂无失败的 QQ</span>
+          </div>
+          <div class="btn-row" style="margin-top:12px;">
+            <button class="btn btn-ghost btn-sm" onclick="copyFailedQQs()" id="copy-failed-btn" style="flex:1;">复制全部</button>
+            <button class="btn btn-danger btn-sm" onclick="clearFailedList()" id="clear-failed-btn" style="flex:1;">清空列表</button>
+          </div>
+        </div>
 
-    <div id="bc-controls" style="display:flex;flex-direction:column;min-height:200px;">
-      <div class="stats-row" id="bc-stats" style="display:none;">
-        <div class="stat-card">
-          <div class="stat-num" id="stat-total">0</div>
-          <div class="stat-label">总计</div>
+        <div class="card" id="progress-shell" style="display:none;">
+          <div class="card-label" style="margin-bottom:12px;">📊 会话进度</div>
+          <div id="bc-controls" style="display:flex;flex-direction:column;min-height:0;">
+            <div class="stats-row" id="bc-stats" style="display:none;">
+              <div class="stat-card">
+                <div class="stat-num" id="stat-total">0</div>
+                <div class="stat-label">总计</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-num" style="color:var(--success);" id="stat-done">0</div>
+                <div class="stat-label">已打开</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-num" style="color:var(--warn);" id="stat-remain">0</div>
+                <div class="stat-label">剩余</div>
+              </div>
+            </div>
+            <div class="progress-bar" id="bc-progress-wrap" style="display:none;">
+              <div class="progress-fill" id="bc-progress-fill" style="width:0%"></div>
+            </div>
+          </div>
         </div>
-        <div class="stat-card">
-          <div class="stat-num" style="color:var(--success);" id="stat-done">0</div>
-          <div class="stat-label">已打开</div>
+
+      </div>
+
+      <!-- 右栏：执行与结果 -->
+      <div class="bc-col-right">
+        <div class="right-top-bar">
+          <span class="qq-count-hint" id="qq-count-hint">有效 QQ：0 个</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+          <button class="btn btn-ghost" type="button" id="bc-close-all-top-btn" onclick="closeAllOpenedWindows()" title="关闭本页已打开的所有网页跳转窗口（不影响原生 QQ 聊天窗）" style="padding:7px 14px;font-size:12.5px;border-color:rgba(213,186,120,0.4);color:var(--primary);font-weight:700;white-space:nowrap;">✕ 关闭所有窗口</button>
+          <button class="btn btn-warn" type="button" id="bc-stop-auto-btn" style="display:none;padding:6px 12px;font-size:12px;" onclick="stopAutoSeqRun(true)">⏹ 停止自动批次</button>
+          <button class="btn btn-ghost" type="button" id="bc-reset-btn" onclick="resetToInitialState()" title="清空进度与已处理标记，恢复到刚刚打开时的 QQ 列表、当前任务和询价语句">↺ 重置</button>
+          </div>
         </div>
-        <div class="stat-card">
-          <div class="stat-num" style="color:var(--warn);" id="stat-remain">0</div>
-          <div class="stat-label">剩余</div>
+
+        <div class="btn-row launch-btn-row" style="gap:8px;">
+          <button class="btn btn-primary btn-action" onclick="startBroadcast('session')" id="bc-start-btn" style="flex:1;">▶ 打开临时会话</button>
+          <button class="btn btn-danger" onclick="closeAllOpenedWindows()" id="bc-close-btn" style="display:none;flex:1;">✕ 关闭所有窗口</button>
+          <button class="btn btn-warn" onclick="collectFailedQQs()" id="bc-collect-btn" title="把当前仍开着的窗口（如页面显示无法访问或不确定是否成功）手动归入待核查列表" style="display:none;flex:1;">标记待核查</button>
+        </div>
+
+        <div class="card qq-list-card">
+          <div class="card-label" style="display:flex;justify-content:space-between;align-items:center;">
+            <span>QQ 号列表（每行一个）</span>
+            <span class="qq-list-sub">导入自动去重</span>
+          </div>
+          <textarea id="bc-qq-list" rows="8" placeholder="1234567890&#10;9876543210&#10;..."></textarea>
+        </div>
+
+        <!-- 结果归档（型号 + 时间） -->
+        <div class="card" id="archive-card">
+          <div class="archive-header">
+            <span class="archive-title">🗂️ 结果归档（按型号 + 时间自动保存）</span>
+            <span style="font-size:12px;color:var(--text3);" id="archive-total-badge"></span>
+          </div>
+          <div class="archive-toolbar">
+            <input type="text" id="archive-model-input" placeholder="型号（默认取导入型号或任务名称）" maxlength="80">
+            <button class="btn btn-primary" style="padding:8px 14px;font-size:13px;" onclick="saveCurrentArchive(true)">保存当前结果</button>
+          </div>
+          <div class="archive-toolbar" style="margin-top:-6px;">
+            <button class="btn btn-ghost btn-sm" onclick="exportArchivesCSV('')">导出全部 CSV</button>
+            <button class="btn btn-ghost btn-sm" onclick="exportArchivesJSON()">备份归档 JSON</button>
+            <button class="btn btn-danger btn-sm" onclick="clearAllArchives()">清空归档</button>
+          </div>
+          <div id="archive-list">
+            <div class="archive-empty">暂无归档记录，完成一批会话后会自动按“型号 + 时间”保存到这里</div>
+          </div>
         </div>
       </div>
-      <div class="progress-bar" id="bc-progress-wrap" style="display:none;">
-        <div class="progress-fill" id="bc-progress-fill" style="width:0%"></div>
-      </div>
-      <div id="bc-qq-items" style="flex:1;overflow-y:auto;margin-bottom:12px;"></div>
     </div>
   </div>
 
@@ -958,6 +1668,7 @@
       <div class="modal-title" id="preview-modal-title">确认群发</div>
       <div class="modal-content">
         <p id="preview-msg" style="font-size:15px;text-align:center;padding:16px 0;">要发送总共 0 个 QQ 中的 0 个，确定吗？</p>
+        <div id="preview-inq-tip" style="display:none;font-size:13px;text-align:center;color:#f2c75c;background:rgba(212,154,42,0.10);border:1px solid rgba(212,154,42,0.32);border-radius:8px;padding:8px 12px;line-height:1.5;"></div>
       </div>
       <div class="modal-actions">
         <button class="btn btn-ghost" onclick="closePreviewModal()">取消</button>
@@ -972,26 +1683,62 @@
 
 <script>
 // ─── theme ─────────────────────────────────────────────────────────────────────
-function initTheme() {
-  const saved = localStorage.getItem('qq_theme');
-  if (saved === 'light') {
-    document.documentElement.setAttribute('data-theme', 'light');
+const THEME_MODE_KEY = 'qq_theme_mode';
+
+function resolveThemeMode(mode) {
+  if (mode === 'system') {
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
   }
+  return mode === 'light' ? 'light' : 'dark';
+}
+
+function applyThemeMode(mode) {
+  const resolved = resolveThemeMode(mode);
+  const html = document.documentElement;
+  html.setAttribute('data-theme', resolved === 'light' ? 'light' : 'dark');
+  try { localStorage.setItem('qq_theme', resolved === 'light' ? 'light' : 'dark'); } catch (e) {}
+  document.querySelectorAll('.theme-mode-btn').forEach(btn => {
+    const active = btn.getAttribute('data-mode') === mode;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+}
+
+function initTheme() {
+  let mode = 'dark';
+  try {
+    const savedMode = localStorage.getItem(THEME_MODE_KEY);
+    if (savedMode === 'system' || savedMode === 'dark' || savedMode === 'light') {
+      mode = savedMode;
+    } else if (localStorage.getItem('qq_theme') === 'light') {
+      mode = 'light';
+    }
+  } catch (e) {}
+  applyThemeMode(mode);
+}
+
+function setThemeMode(mode) {
+  if (mode !== 'system' && mode !== 'dark' && mode !== 'light') mode = 'dark';
+  try { localStorage.setItem(THEME_MODE_KEY, mode); } catch (e) {}
+  applyThemeMode(mode);
 }
 
 function toggleTheme() {
-  const html = document.documentElement;
-  const isLight = html.getAttribute('data-theme') === 'light';
-  if (isLight) {
-    html.removeAttribute('data-theme');
-    localStorage.removeItem('qq_theme');
-  } else {
-    html.setAttribute('data-theme', 'light');
-    localStorage.setItem('qq_theme', 'light');
-  }
+  const cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  setThemeMode(cur);
 }
 
 initTheme();
+try {
+  const mq = window.matchMedia('(prefers-color-scheme: light)');
+  const onSysThemeChange = function () {
+    let mode = 'dark';
+    try { mode = localStorage.getItem(THEME_MODE_KEY) || 'dark'; } catch (e) {}
+    if (mode === 'system') applyThemeMode('system');
+  };
+  if (mq.addEventListener) mq.addEventListener('change', onSysThemeChange);
+  else if (mq.addListener) mq.addListener(onSysThemeChange);
+} catch (e) {}
 
 // ─── state ───────────────────────────────────────────────────────────────────
 let bcQueue = [];
@@ -1001,9 +1748,444 @@ let bcStayTime = parseInt(localStorage.getItem('bc_stay_time')) || 20;
 let bcDelay = parseInt(localStorage.getItem('bc_delay')) || 1000;
 let openedWindows = []; // 保存已打开的窗口引用
 let bcMode = 'session'; // 'session' 或 'add'
-let failedQQs = []; // 失败的 QQ 列表
+let failedQQs = []; // 失败 / 待核查的 QQ 列表
+let successQQs = []; // 已确认可发起会话并成功打开的 QQ 列表
+let failReasonMap = {}; // QQ -> 无法发起原因
+const seqPointers = { success: -1, fail: -1 }; // 当前顺序指针：-1 表示未开始，下一个则从 0 开始
+
+window.__autoSeqTimer = null;
+window.__autoSeqRunning = false;
+
+function isAutoSeqEnabled() {
+  var el = document.getElementById('bc-auto-seq-run');
+  return el ? !!el.checked : true;
+}
+
+function getAutoSeqIntervalMs() {
+  var el = document.getElementById('bc-auto-seq-interval');
+  var v = el ? parseFloat(el.value) : 3;
+  if (isNaN(v) || v < 1) v = 3;
+  if (v > 600) v = 600;
+  return Math.round(v * 1000);
+}
+
+function stopAutoSeqRun(showMsg) {
+  if (window.__autoSeqTimer) { clearTimeout(window.__autoSeqTimer); window.__autoSeqTimer = null; }
+  window.__autoSeqRunning = false;
+  var sb = document.getElementById('bc-stop-auto-btn');
+  if (sb) sb.style.display = 'none';
+  var stBtn = document.getElementById('bc-start-btn');
+  if (stBtn && !window.__batchPreChecking) {
+    if (bcQueue && bcQueue.length > 0 && bcIndex >= bcQueue.length) {
+      stBtn.textContent = '✓ 全部完成';
+      stBtn.disabled = true;
+    } else {
+      stBtn.textContent = '▶ 继续打开会话';
+      stBtn.disabled = false;
+    }
+  }
+  if (showMsg) toast('已停止自动连续执行，后续批次请手动点击继续');
+}
+
+function scheduleAutoNextBatch() {
+  if (window.__autoSeqTimer) { clearTimeout(window.__autoSeqTimer); window.__autoSeqTimer = null; }
+  if (!isAutoSeqEnabled()) { window.__autoSeqRunning = false; var b0 = document.getElementById('bc-stop-auto-btn'); if (b0) b0.style.display = 'none'; return; }
+  if (bcIndex >= bcQueue.length || bcQueue.length === 0) {
+    window.__autoSeqRunning = false;
+    var b1 = document.getElementById('bc-stop-auto-btn');
+    if (b1) b1.style.display = 'none';
+    toast('✅ 全部批次已自动执行完成，共 ' + bcQueue.length + ' 个 QQ');
+    return;
+  }
+  var ms = getAutoSeqIntervalMs();
+  var sec = ms / 1000;
+  window.__autoSeqRunning = true;
+  var stopBtn = document.getElementById('bc-stop-auto-btn');
+  if (stopBtn) stopBtn.style.display = '';
+  var stBtn = document.getElementById('bc-start-btn');
+  if (stBtn) { stBtn.disabled = true; stBtn.textContent = '⏳ ' + sec + ' 秒后自动打开下一批...'; }
+  toast('本批完成，' + sec + ' 秒后自动执行下一批（剩余 ' + (bcQueue.length - bcIndex) + ' 个 QQ）');
+  window.__autoSeqTimer = setTimeout(function () {
+    window.__autoSeqTimer = null;
+    if (!isAutoSeqEnabled() || !window.__autoSeqRunning) return;
+    if (bcIndex >= bcQueue.length) { stopAutoSeqRun(false); return; }
+    try { confirmBroadcast(); } catch (e) { stopAutoSeqRun(false); }
+  }, ms);
+}
+
+function _seqListOf(kind) { return kind === 'success' ? successQQs : failedQQs; }
+
+function updateSeqUI() {
+  ['success', 'fail'].forEach(function (kind) {
+    var list = _seqListOf(kind);
+    var idx = seqPointers[kind];
+    var posEl = document.getElementById(kind === 'success' ? 'seqPos_success' : 'seqPos_fail');
+    if (posEl) {
+      posEl.textContent = (idx >= 0 && idx < list.length)
+        ? ('当前 ' + (idx + 1) + ' / ' + list.length)
+        : ('未开始（共 ' + list.length + ' 个）');
+    }
+    if (kind === 'success') {
+      document.querySelectorAll('.succ-qq-chip').forEach(function (c) {
+        var cidx = list.indexOf(c.getAttribute('data-succ-qq'));
+        c.classList.toggle('is-current-seq', idx >= 0 && cidx === idx);
+      });
+    } else {
+      document.querySelectorAll('.failed-qq-item').forEach(function (c) {
+        var cidx = list.indexOf(c.getAttribute('data-fail-qq'));
+        c.classList.toggle('is-current-seq', idx >= 0 && cidx === idx);
+      });
+    }
+  });
+}
+
+
+const CLICKED_QQ_STORE_KEY = 'uniqq_clicked_map_v1';
+
+function _qqModelScopeKey() {
+  var m = String(window.currentModel || '').trim() || String(taskLabel || '').split(' | ')[0].trim();
+  return (m || '__DEFAULT__').toUpperCase();
+}
+
+function _readClickedMap() {
+  try {
+    var d = JSON.parse(localStorage.getItem(CLICKED_QQ_STORE_KEY) || '{}');
+    return (d && typeof d === 'object') ? d : {};
+  } catch (e) { return {}; }
+}
+
+const COPIED_QQ_STORE_KEY = 'uniqq_copied_map_v1';
+
+function _readCopiedMap() {
+  try {
+    var d = JSON.parse(localStorage.getItem(COPIED_QQ_STORE_KEY) || '{}');
+    return (d && typeof d === 'object') ? d : {};
+  } catch (e) { return {}; }
+}
+
+function isQQCopied(qq) {
+  var map = _readCopiedMap();
+  var arr = map[_qqModelScopeKey()] || [];
+  return arr.indexOf(String(qq)) !== -1;
+}
+
+function markQQCopied(qq) {
+  qq = String(qq || '').trim();
+  if (!qq) return;
+  var map = _readCopiedMap();
+  var scope = _qqModelScopeKey();
+  var arr = map[scope] || [];
+  if (arr.indexOf(qq) === -1) arr.push(qq);
+  map[scope] = arr.slice(-2000);
+  try { localStorage.setItem(COPIED_QQ_STORE_KEY, JSON.stringify(map)); } catch (e) {}
+  renderFailedList();
+}
+
+function clearCopiedMarksForCurrentScope() {
+  var map = _readCopiedMap();
+  delete map[_qqModelScopeKey()];
+  try { localStorage.setItem(COPIED_QQ_STORE_KEY, JSON.stringify(map)); } catch (e) {}
+  renderFailedList();
+}
+
+function isQQClickedOpened(qq) {
+  var map = _readClickedMap();
+  var arr = map[_qqModelScopeKey()] || [];
+  return arr.indexOf(String(qq)) !== -1;
+}
+
+function markQQClickedOpened(qq) {
+  qq = String(qq || '').trim();
+  if (!qq) return;
+  var map = _readClickedMap();
+  var scope = _qqModelScopeKey();
+  var arr = map[scope] || [];
+  var isNewClick = arr.indexOf(qq) === -1;
+  if (isNewClick) arr.push(qq);
+  map[scope] = arr.slice(-2000);
+  try { localStorage.setItem(CLICKED_QQ_STORE_KEY, JSON.stringify(map)); } catch (e) {}
+  renderSuccessQQList();
+  if (typeof renderFailedList === 'function') renderFailedList();
+
+}
+
+function clearClickedMarks() {
+  var map = _readClickedMap();
+  delete map[_qqModelScopeKey()];
+  try { localStorage.setItem(CLICKED_QQ_STORE_KEY, JSON.stringify(map)); } catch (e) {}
+  window.__doneModalShown = false;
+  renderSuccessQQList();
+  if (typeof clearCopiedMarksForCurrentScope === 'function') clearCopiedMarksForCurrentScope();
+  toast('已清除当前型号下的标记');
+}
+
+function checkAllListsDone() {
+  if (window.__doneModalShown) return;
+  if (!successQQs.length && !failedQQs.length) return;
+  function allOpenedOnce(list) {
+    for (var i = 0; i < list.length; i++) if (!isQQClickedOpened(list[i])) return false;
+    return true;
+  }
+  var copiedAll = failedQQs.every(function (q) { return typeof isQQCopied === 'function' && isQQCopied(q); });
+  if (allOpenedOnce(successQQs) && copiedAll) {
+    window.__doneModalShown = true;
+    try { closeAllOpenedWindows(); } catch (e) {}
+    showDoneModal();
+  }
+}
+
+function showDoneModal() {
+  var old = document.getElementById('done-modal');
+  if (old) old.remove();
+  var ov = document.createElement('div');
+  ov.id = 'done-modal';
+  ov.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:rgba(4,10,24,0.62);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;';
+  var box = document.createElement('div');
+  box.style.cssText = 'width:min(440px,90vw);border-radius:18px;padding:28px 28px 24px;text-align:center;background:linear-gradient(160deg,#162952,#101e40 70%);border:1px solid rgba(213,186,120,0.5);box-shadow:0 24px 70px rgba(0,0,0,0.55),0 0 40px rgba(213,186,120,0.16);color:#f6f8fd;font-family:var(--font);';
+  var icon = document.createElement('div');
+  icon.textContent = '🎉';
+  icon.style.cssText = 'font-size:42px;line-height:1;margin-bottom:10px;';
+  var title = document.createElement('div');
+  title.textContent = '已完成';
+  title.style.cssText = 'font-size:26px;font-weight:800;color:#f2d290;letter-spacing:0.08em;margin-bottom:12px;';
+  var desc = document.createElement('div');
+  desc.style.cssText = 'font-size:14px;line-height:1.7;color:#c6d0e8;margin-bottom:22px;';
+  desc.textContent = '已成功与无法发起的 QQ 均已打开过一遍（成功 ' + successQQs.length + ' 个 · 无法发起/未打开 ' + failedQQs.length + ' 个），所有网页跳转窗口已自动关闭，QQ 聊天窗口保持打开。';
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = 'done-modal-ok';
+  btn.textContent = '确定';
+  btn.style.cssText = 'min-width:150px;padding:11px 26px;border-radius:11px;border:1px solid rgba(255,236,185,0.5);background:linear-gradient(135deg,#f2e2b8 0%,#d6b878 52%,#b7924a 100%);color:#0a1430;font-weight:800;font-size:15px;cursor:pointer;';
+  var closeDone = function () { ov.remove(); };
+  btn.onclick = closeDone;
+  ov.onclick = function (ev) { if (ev.target === ov) closeDone(); };
+  box.append(icon, title, desc, btn);
+  ov.appendChild(box);
+  document.body.appendChild(ov);
+  try { btn.focus(); } catch (e) {}
+}
+
+function precheckApiUrl() {
+  return location.protocol === 'file:' ? 'http://127.0.0.1:8001/api/uniqq/precheck' : '/api/uniqq/precheck';
+}
+
+async function precheckQQsRemote(qqs) {
+  var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 20000) : null;
+  try {
+    var opts = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ qqs: qqs }),
+      credentials: 'include'
+    };
+    if (ctrl) opts.signal = ctrl.signal;
+    var r = await fetch(precheckApiUrl(), opts);
+    if (!r.ok) return null;
+    var d = await r.json();
+    if (!d || !d.success || !Array.isArray(d.items)) return null;
+    var map = {};
+    d.items.forEach(function (it) { if (it && it.qq) map[String(it.qq)] = it; });
+    return map;
+  } catch (e) {
+    return null;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+function launchProtocolHref(url) {
+  try {
+    var a = document.createElement('a');
+    a.href = url;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+function sleepMs(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+// 对单个 QQ 做实时预检并按当前模式打开；返回 'opened' | 'failed' | 'unknown'
+async function precheckAndOpenOne(qq, silentUi) {
+  var map = await precheckQQsRemote([qq]);
+  if (!map || !map[qq]) return 'unknown';
+  var it = map[qq];
+  if (it.ok === true) {
+    var sm = getSessionLinkMode();
+    unmarkFailedQQ(qq);
+    if (sm === 'wpa3' || sm === 'wpa1') {
+      var w = window.open(makeURL(qq, 'session'), 'qq_' + qq, 'width=500,height=400');
+      if (w) {
+        openedWindows.push({ win: w, qq: qq, url: w.location ? '' : '', status: 'opened', idx: -1, closedByTimer: false, protocolMode: false, closeTimer: null });
+        addSuccessQQ(qq);
+        return 'opened';
+      }
+      markFailedQQ(qq, '浏览器拦截未弹出');
+      removeSuccessQQ(qq);
+      return 'failed';
+    }
+    launchProtocolHref(it.url);
+    addSuccessQQ(qq);
+    return 'opened';
+  }
+  if (it.ok === false) {
+    markFailedQQ(qq, it.message || '未开通临时会话');
+    removeSuccessQQ(qq);
+    return 'failed';
+  }
+  markFailedQQ(qq, (it && it.message) || '预检超时，未确认');
+  removeSuccessQQ(qq);
+  return 'unknown';
+}
+
+// 双击「无法发起 / 未打开」列表中的 QQ：不预检拦截，直接尝试打开会话
+async function _openFailedQQDirectlyInner(qq) {
+  qq = String(qq || '').trim();
+  if (!qq) return;
+  var fidx = failedQQs.indexOf(qq);
+  if (fidx >= 0) seqPointers.fail = fidx;
+  try { copyInquiryForSession(); } catch (e) {}
+  var sm = getSessionLinkMode();
+  if (sm === 'tencent') {
+    launchProtocolHref('tencent://Message/?uin=' + qq + '&menu=yes');
+    toast('已尝试通过 QQ 协议打开 ' + qq);
+    return;
+  }
+  if (sm === 'precheck') {
+    var map = await precheckQQsRemote([qq]);
+    var it = map && map[qq];
+    if (it && it.ok === true && it.url) {
+      launchProtocolHref(it.url);
+      toast('已直接唤起 QQ ' + qq + ' 聊天窗口');
+      return;
+    }
+    // 仍无法发起或预检不可用时，打开 wpa 网页让用户自行查看/加好友
+  }
+  var w = window.open(makeURL(qq, 'session'), 'qq_' + qq, 'width=500,height=400');
+  if (w) { trackBrowserWindow(w, qq); toast('已打开 QQ ' + qq + ' 的会话窗口'); }
+  else toast('浏览器拦截了窗口弹出，请允许弹窗后重试');
+}
+
+async function retryFailedQQOpen(qq) {
+  toast('正在重新预检 QQ ' + qq + '...');
+  var res = await precheckAndOpenOne(qq, true);
+  if (res === 'opened') toast('QQ ' + qq + ' 已可发起会话并重新打开');
+  else {
+    var why = failReasonMap[qq] || '仍无法发起';
+    toast('QQ ' + qq + ' ' + why);
+  }
+}
+
+function renderSuccessQQList() {
+  var listEl = document.getElementById('success-qq-list');
+  var cntEl = document.getElementById('success-qq-count');
+  if (cntEl) cntEl.textContent = successQQs.length + ' 个';
+  if (!listEl) return;
+  listEl.innerHTML = '';
+  if (!successQQs.length) {
+    var empty = document.createElement('div');
+    empty.className = 'succ-empty-tip';
+    empty.textContent = '暂无成功打开的 QQ（会话窗口成功弹出后会自动列在这里）';
+    listEl.appendChild(empty);
+    return;
+  }
+  successQQs.forEach(function (qq) {
+    var chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'succ-qq-chip';
+    chip.setAttribute('data-succ-qq', qq);
+    chip.title = '点击直接打开 QQ ' + qq + ' 的临时会话';
+    var numSpan = document.createElement('span');
+    numSpan.textContent = qq;
+    chip.appendChild(numSpan);
+    if (isQQClickedOpened(qq)) {
+      chip.classList.add('is-opened');
+      var tag = document.createElement('span');
+      tag.className = 'opened-tag';
+      tag.textContent = '✔ 已打开';
+      chip.appendChild(tag);
+    }
+    chip.onclick = function () { openSuccessQQ(qq); };
+    listEl.appendChild(chip);
+  });
+  if (typeof updateSeqUI === 'function') updateSeqUI();
+}
+
+function addSuccessQQ(qq) {
+  qq = String(qq || '').trim();
+  if (!qq) return;
+  if (successQQs.indexOf(qq) === -1) {
+    successQQs.push(qq);
+    renderSuccessQQList();
+  }
+}
+
+function removeSuccessQQ(qq) {
+  var next = successQQs.filter(function (x) { return x !== qq; });
+  if (next.length !== successQQs.length) {
+    successQQs = next;
+    renderSuccessQQList();
+  }
+}
+
+function trackBrowserWindow(w, qq) {
+  if (!w) return;
+  for (var i = 0; i < openedWindows.length; i++) {
+    if (openedWindows[i].win === w) return;
+  }
+  openedWindows.push({ win: w, qq: qq, url: '', status: 'opened', idx: -1, closedByTimer: false, protocolMode: false, closeTimer: null });
+}
+
+// 包装入口：完成本次打开动作（含异步预检开窗）后再判断两个列表是否已全部打开一遍
+async function openSuccessQQ(qq) {
+  try { return await _openSuccessQQInner(qq); } finally {
+    if (typeof checkAllListsDone === 'function') checkAllListsDone();
+  }
+}
+
+async function openFailedQQDirectly(qq) {
+  return await _openFailedQQDirectlyInner(qq);
+}
+
+async function _openSuccessQQInner(qq) {
+  qq = String(qq || '').trim();
+  if (!qq) return;
+  var sidx = successQQs.indexOf(qq);
+  if (sidx >= 0) seqPointers.success = sidx;
+  markQQClickedOpened(qq);
+  try { copyInquiryForSession(); } catch (e) {}
+  var map = await precheckQQsRemote([qq]);
+  var it = map && map[qq];
+  if (it && it.ok === true && it.url) {
+    // 优先用最新官方签名协议链接直调 QQ 客户端，免弹中转网页
+    launchProtocolHref(it.url);
+    toast('已直接唤起 QQ ' + qq + ' 聊天窗口');
+    return;
+  }
+  if (it && it.ok === false) {
+    markFailedQQ(qq, it.message || '未开通临时会话');
+    removeSuccessQQ(qq);
+    toast('QQ ' + qq + ' ' + (it.message || '无法发起会话') + '，已移入无法发起列表');
+    return;
+  }
+  // 预检接口不可用时的兜底打开
+  var wBack = window.open(makeURL(qq, 'session'), 'qq_' + qq, 'width=500,height=400');
+  if (wBack) trackBrowserWindow(wBack, qq);
+  toast('已打开 QQ ' + qq + ' 的会话页面');
+}
+
+function copySuccessQQs() {
+  if (!successQQs.length) { toast('暂无已成功的 QQ 可复制'); return; }
+  copyText(successQQs.join('\n'), '已复制 ' + successQQs.length + ' 个成功 QQ');
+}
 let autoCloseEnabled = localStorage.getItem('bc_auto_close') !== 'false'; // 默认开启
 let autoCollectCloseEnabled = localStorage.getItem('bc_auto_collect_close') === 'true'; // 默认关闭：继续时自动收集失败 + 关闭窗口
+let autoCopyInquiryEnabled = localStorage.getItem('bc_auto_copy_inquiry') !== 'false'; // 默认开启：打开会话时自动复制询价语句
 let refreshCounts = {}; // 记录每条 QQ 的手动刷新次数
 let taskLabel = ''; // 当前任务标签
 
@@ -1011,12 +2193,14 @@ let taskLabel = ''; // 当前任务标签
 function updateTaskLabelUI() {
   const card = document.getElementById('task-label-card');
   const nameEl = document.getElementById('task-name');
+  if (!card || !nameEl) return;
+  card.style.display = '';
   if (taskLabel) {
-    card.style.display = '';
     nameEl.textContent = taskLabel;
     nameEl.classList.remove('task-name-empty');
   } else {
-    card.style.display = 'none';
+    nameEl.textContent = '暂无任务（导入 QQ 后自动生成标题）';
+    nameEl.classList.add('task-name-empty');
   }
 }
 
@@ -1110,6 +2294,17 @@ function showConfirmModal() {
   // 显示确认弹窗
   document.getElementById('preview-msg').textContent = '已处理 ' + sent + ' 个，此次' + actionText + ' ' + thisBatch + ' 个，还剩 ' + remaining + ' 个';
   document.getElementById('preview-modal').classList.add('show');
+  var inqTipEl = document.getElementById('preview-inq-tip');
+  if (inqTipEl) {
+    var curInqEl = document.getElementById('inquiry-text');
+    var curInq = curInqEl ? String(curInqEl.value || '').trim() : '';
+    if (curInq && autoCopyInquiryEnabled) {
+      inqTipEl.style.display = 'block';
+      inqTipEl.textContent = '💡 点「确定」后将自动复制询价语句到剪贴板，弹出 QQ 窗口后直接 Ctrl+V 粘贴发送即可';
+    } else {
+      inqTipEl.style.display = 'none';
+    }
+  }
 
   // 添加回车键监听
   document.addEventListener('keydown', handleModalEnter);
@@ -1125,6 +2320,37 @@ function closePreviewModal() {
   document.getElementById('preview-modal').classList.remove('show');
   // 移除回车键监听
   document.removeEventListener('keydown', handleModalEnter);
+}
+
+function copyInquiryForSession() {
+  if (!autoCopyInquiryEnabled) return false;
+  var el = document.getElementById('inquiry-text');
+  var val = el ? String(el.value || '').trim() : '';
+  if (!val) return false;
+  function done() { toast('已复制询价语句，QQ 会话内直接 Ctrl+V 粘贴即可'); }
+  function fallback() {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = val;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      done();
+    } catch (e) {}
+  }
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(val).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  } catch (e) {
+    fallback();
+  }
+  return true;
 }
 
 function confirmBroadcast() {
@@ -1157,32 +2383,159 @@ function confirmBroadcast() {
   document.getElementById('stat-remain').textContent = remaining;
   document.getElementById('bc-progress-fill').style.width = (bcIndex / bcQueue.length * 100) + '%';
 
-  // render items if first time
+  // 首次开始时重置计数（不再渲染冗长的处理队列列表，改展示下方「已成功的 QQ」）
   if (bcIndex === 0) {
     refreshCounts = {};
-    let itemsHtml = '<div class="section-title">处理队列</div>';
-    for (let i = 0; i < bcQueue.length; i++) {
-      const qq = bcQueue[i];
-      refreshCounts[qq] = 0;
-      itemsHtml += '<div class="qq-item" id="bcitem-' + i + '">' +
-        '<div class="qq-avatar">' + qq.slice(-2) + '</div>' +
-        '<span class="qq-number">' + qq + '</span>' +
-        '<span class="qq-status status-pending" id="bcstatus-' + i + '">等待</span>' +
-        '<div class="qq-actions">' +
-        '<button class="btn-refresh-item" onclick="refreshSingleQQ(\'' + qq + '\',' + i + ')">&#x21bb;</button>' +
-        '<span class="refresh-count" id="rfcnt-' + i + '">0</span>' +
-        '<button class="btn-close-item" onclick="closeSingleQQ(\'' + qq + '\',' + i + ')" title="关闭弹窗">&#x2715;</button>' +
-        '</div>' +
-      '</div>';
-    }
-    document.getElementById('bc-qq-items').innerHTML = itemsHtml;
   }
 
   // 发送本批次
   openBatch(thisBatch);
 }
 
-function openBatch(count) {
+function updateQueueItemStatus(idx, text, clsName) {
+  var el = document.getElementById('bcstatus-' + idx);
+  if (el) {
+    el.textContent = text;
+    el.className = 'qq-status ' + (clsName || 'status-sent');
+  }
+}
+
+function markFailedQQ(qq, reason) {
+  if (reason) failReasonMap[qq] = String(reason).slice(0, 60);
+  else if (!failReasonMap[qq]) failReasonMap[qq] = '未弹出/待核查';
+  if (!failedQQs.includes(qq)) {
+    failedQQs.push(qq);
+  }
+  renderFailedList();
+}
+
+function unmarkFailedQQ(qq) {
+  delete failReasonMap[qq];
+  var before = failedQQs.length;
+  failedQQs = failedQQs.filter(function (x) { return x !== qq; });
+  if (failedQQs.length !== before) renderFailedList();
+}
+
+// 轮询窗口关闭状态：用户手动关掉窗口视为「已处理/已关闭」，不判失败；重开成功后移出异常列表
+setInterval(function () {
+  if (!openedWindows || !openedWindows.length) return;
+  openedWindows.forEach(function (rec) {
+    try {
+      if (rec.status === 'opened' && !rec.protocolMode && rec.win && rec.win.closed) {
+        rec.status = 'closed_user';
+        if (rec.closeTimer) { clearTimeout(rec.closeTimer); rec.closeTimer = null; }
+        updateQueueItemStatus(rec.idx, '已关闭窗口', 'status-skip');
+        unmarkFailedQQ(rec.qq);
+      }
+    } catch (e) {}
+  });
+}, 1500);
+
+async function openBatch(count) {
+  if (window.__batchPreChecking) { toast('当前批次正在预检打开中，请稍候...'); return; }
+  copyInquiryForSession();
+  const startIdx = bcIndex;
+  const endIdx = Math.min(bcIndex + count, bcQueue.length);
+  const batchQqs = bcQueue.slice(startIdx, endIdx);
+  if (!batchQqs.length) return;
+
+  window.__batchPreChecking = true;
+  const startBtn = document.getElementById('bc-start-btn');
+  const prevBtnText = startBtn ? startBtn.textContent : '';
+  if (startBtn) { startBtn.textContent = '正在预检会话可用性...'; startBtn.disabled = true; }
+  await progBatchStatus('正在向官方网关预检 ' + batchQqs.length + ' 个 QQ 的会话可用性...');
+
+  let preMap = null;
+  try { preMap = await precheckQQsRemote(batchQqs); } catch (e) { preMap = null; }
+
+  window.__batchPreChecking = false;
+  if (!preMap) {
+    // 预检接口未连接（例如 file:// 无登录 cookie）：回退原直开逻辑
+    if (startBtn) { startBtn.disabled = false; }
+    toast('预检服务未连接，本批按普通链接方式直接打开');
+    openBatchLegacy(count);
+    return;
+  }
+
+  const sm = getSessionLinkMode();
+  const gapMs = Math.max(400, Math.min(bcDelay || 1000, 1500));
+  let okN = 0, noN = 0, unkN = 0;
+
+  document.getElementById('bc-stats').style.display = 'flex';
+  document.getElementById('bc-progress-wrap').style.display = 'block';
+  document.getElementById('stat-total').textContent = bcQueue.length;
+  document.getElementById('bc-collect-btn').style.display = '';
+
+  for (let i = 0; i < batchQqs.length; i++) {
+    const idx = startIdx + i;
+    const qq = batchQqs[i];
+    const it = preMap[qq];
+    let stTxt = '';
+    if (it && it.ok === false) {
+      // 明确未开通临时会话：绝不打开网页，直接归入无法发起列表
+      markFailedQQ(qq, it.message || '未开通临时会话');
+      removeSuccessQQ(qq);
+      noN++;
+      stTxt = '无法发起';
+    } else if (it && it.ok === true) {
+      unmarkFailedQQ(qq);
+      if (sm === 'wpa3' || sm === 'wpa1') {
+        const url = makeURL(qq, bcMode);
+        const w = window.open(url, 'qq_' + qq, 'width=500,height=400,left=' + (100 + (i % 5) * 50) + ',top=' + (100 + (i % 5) * 50));
+        if (w) {
+          const rec = { win: w, qq: qq, url: url, status: 'opened', idx: idx, closedByTimer: false, protocolMode: false, closeTimer: null };
+          openedWindows.push(rec);
+          addSuccessQQ(qq);
+          okN++;
+          stTxt = '已确认并打开';
+          if (autoCloseEnabled && !autoCollectCloseEnabled) {
+            rec.closeTimer = setTimeout(function () {
+              try { if (rec.win && !rec.win.closed) { rec.win.close(); rec.status = 'closed_timer'; } } catch (e) {}
+            }, bcStayTime * 1000);
+          }
+        } else {
+          markFailedQQ(qq, '浏览器拦截未弹出');
+          removeSuccessQQ(qq);
+          noN++;
+          stTxt = '被拦截';
+        }
+      } else {
+        // precheck / tencent 模式：直接用官方接口返回的带签名 tencent:// 链接唤起 QQ 聊天窗，不开网页
+        launchProtocolHref(it.url);
+        addSuccessQQ(qq);
+        okN++;
+        stTxt = '协议直开QQ';
+      }
+    } else {
+      // 预检网络超时/未知：归入待核查，绝不误标为成功
+      markFailedQQ(qq, (it && it.message) || '预检超时未确认');
+      removeSuccessQQ(qq);
+      unkN++;
+      stTxt = '待核查';
+    }
+    bcIndex = idx + 1;
+    document.getElementById('stat-done').textContent = bcIndex;
+    document.getElementById('stat-remain').textContent = Math.max(0, bcQueue.length - bcIndex);
+    document.getElementById('bc-progress-fill').style.width = (bcIndex / Math.max(1, bcQueue.length) * 100) + '%';
+    if (i < batchQqs.length - 1) await sleepMs(gapMs);
+  }
+
+  const total = bcQueue.length;
+  document.getElementById('bc-start-btn').textContent = bcIndex >= total ? '✓ 全部完成' : '▶ 继续打开会话';
+  document.getElementById('bc-start-btn').disabled = bcIndex >= total;
+  toast('本批结果：可发起 ' + okN + ' 个，无法发起/拦截 ' + noN + ' 个，待核查 ' + unkN + ' 个');
+  if (typeof window.archiveBatchResult === 'function') {
+    try { window.archiveBatchResult(startIdx, endIdx, bcIndex >= total); } catch (err) {}
+  }
+  if (typeof scheduleAutoNextBatch === 'function') scheduleAutoNextBatch();
+}
+
+async function progBatchStatus(msg) {
+  try { toast(msg); } catch (e) {}
+}
+
+function openBatchLegacy(count) {
+  copyInquiryForSession();
   const startIdx = bcIndex;
   const endIdx = Math.min(bcIndex + count, bcQueue.length);
 
@@ -1210,56 +2563,79 @@ function openBatch(count) {
       } else {
         toast('已处理 ' + done + '/' + total + '，点击继续下一批');
       }
+      if (typeof window.archiveBatchResult === 'function') {
+        try { window.archiveBatchResult(startIdx, endIdx, bcIndex >= bcQueue.length); } catch (err) {}
+      }
+      if (typeof scheduleAutoNextBatch === 'function') scheduleAutoNextBatch();
       return;
     }
 
     const qq = bcQueue[currentIdx];
     const url = makeURL(qq, bcMode);
+    const isProtocolLink = /^tencent:/i.test(url);
+    const itemRec = { win: null, qq: qq, url: url, status: 'pending', idx: currentIdx, closedByTimer: false, protocolMode: isProtocolLink, closeTimer: null };
 
-    // 直接打开 QQ 链接，地址栏显示吊起 QQ 的网址（如 wpa.qq.com）
-    const win = window.open(url, 'qq_' + qq, 'width=500,height=400,left=' + (100 + (currentIdx % 5) * 50) + ',top=' + (100 + (currentIdx % 5) * 50));
+    let win = null;
+    if (isProtocolLink) {
+      try {
+        var aLink = document.createElement('a');
+        aLink.href = url;
+        aLink.style.display = 'none';
+        document.body.appendChild(aLink);
+        aLink.click();
+        document.body.removeChild(aLink);
+        win = { closed: true };
+      } catch (e) {
+        win = null;
+      }
+    } else {
+      win = window.open(url, 'qq_' + qq, 'width=500,height=400,left=' + (100 + (currentIdx % 5) * 50) + ',top=' + (100 + (currentIdx % 5) * 50));
+    }
 
     if (win) {
-      openedWindows.push({ win: win, qq: qq, url: url });
+      itemRec.win = win;
+      itemRec.status = 'opened';
+      openedWindows.push(itemRec);
+      addSuccessQQ(qq);
 
-      // 仅在自动关闭开启且未启用"自动收集并关闭"时设置定时关闭
-      // "自动收集并关闭"模式由 confirmBroadcast 统一处理收集+关闭，不逐个定时关
-      if (autoCloseEnabled && !autoCollectCloseEnabled) {
-        setTimeout(function() {
+      if (isProtocolLink) {
+        itemRec.protocolMode = true;
+        itemRec.status = 'opened';
+        addSuccessQQ(qq);
+      }
+      // 自动关闭计时：到时关闭仅关闭窗口，不再把窗口判为「失败」
+      if (autoCloseEnabled && !autoCollectCloseEnabled && !isProtocolLink) {
+        itemRec.closeTimer = setTimeout(function() {
           try {
-            if (win && !win.closed) {
-              // 关闭前先收集：停留时间到期仍未被用户关闭 = 失败
-              if (!failedQQs.includes(qq)) {
-                failedQQs.push(qq);
-                renderFailedList();
-                const fIdx = bcQueue.indexOf(qq);
-                if (fIdx !== -1) {
-                  const fEl = document.getElementById('bcstatus-' + fIdx);
-                  if (fEl) { fEl.textContent = '失败'; fEl.className = 'qq-status status-failed'; }
-                }
-              }
-              win.close();
+            if (itemRec.win && !itemRec.win.closed) {
+              itemRec.closedByTimer = true;
+              itemRec.win.close();
+              itemRec.status = 'closed_timer';
+              updateQueueItemStatus(itemRec.idx, '到时关闭', 'status-skip');
             }
           } catch(e) {}
         }, bcStayTime * 1000);
       }
+    } else if (!isProtocolLink) {
+      // 只有 window.open 明确返回 null（浏览器弹窗拦截未弹出）才确定计入异常列表，且不被覆盖
+      itemRec.status = 'blocked';
+      markFailedQQ(qq);
+      removeSuccessQQ(qq);
     } else {
-      // 被浏览器完全拦截（返回 null）→ 计为失败
-      if (!failedQQs.includes(qq)) {
-        failedQQs.push(qq);
-        renderFailedList();
-      }
-      const fIdx = bcQueue.indexOf(qq);
-      if (fIdx !== -1) {
-        const fEl = document.getElementById('bcstatus-' + fIdx);
-        if (fEl) { fEl.textContent = '拦截'; fEl.className = 'qq-status status-failed'; }
-      }
+      // tencent 协议调用常由系统协议处理器接管，window.open 返回 null 也属正常
+      itemRec.status = 'opened';
+      addSuccessQQ(qq);
     }
 
     const statusEl = document.getElementById('bcstatus-' + currentIdx);
-    if (statusEl) {
-      statusEl.textContent = bcMode === 'add' ? '添加好友' : '已打开';
-      statusEl.className = 'qq-status status-sent';
+    if (statusEl && itemRec.status !== 'blocked') {
+      if (isProtocolLink) {
+        statusEl.textContent = '已发起调起';
+        statusEl.className = 'qq-status status-sent';
+      } else {
+        statusEl.textContent = bcMode === 'add' ? '添加好友' : '已弹出窗口';
+        statusEl.className = 'qq-status status-sent';
+      }
     }
 
     currentIdx++;
@@ -1275,21 +2651,27 @@ function openBatch(count) {
 function closeAllOpenedWindows() {
   let closedCount = 0;
   openedWindows.forEach(function(item) {
+    if (item.closeTimer) { clearTimeout(item.closeTimer); item.closeTimer = null; }
     try {
       if (item.win && !item.win.closed) {
         item.win.close();
         closedCount++;
       }
     } catch(e) {}
+    if (typeof item.idx === 'number' && item.status === 'opened') {
+      item.status = 'closed_manual_all';
+      updateQueueItemStatus(item.idx, '已关闭', 'status-skip');
+    }
   });
   openedWindows = [];
-  toast('已关闭 ' + closedCount + ' 个窗口');
+  toast(closedCount > 0 ? ('已关闭 ' + closedCount + ' 个网页跳转窗口') : '已检查：当前没有仍开着的网页跳转窗口');
 }
 // ─── refresh single QQ ──────────────────────────────────────────────────────
 function refreshSingleQQ(qq, idx) {
-  // 关闭对应弹窗
+  // 关闭对应旧弹窗并清理其定时器
   for (var i = 0; i < openedWindows.length; i++) {
     if (openedWindows[i].qq === qq) {
+      if (openedWindows[i].closeTimer) { clearTimeout(openedWindows[i].closeTimer); }
       try {
         if (openedWindows[i].win && !openedWindows[i].win.closed) {
           openedWindows[i].win.close();
@@ -1299,14 +2681,49 @@ function refreshSingleQQ(qq, idx) {
       break;
     }
   }
+  // 真正重新打开会话窗口
+  var url = makeURL(qq, bcMode);
+  var isProto = /^tencent:/i.test(url);
+  var newWin = null;
+  if (isProto) {
+    try {
+      var a = document.createElement('a'); a.href = url; a.style.display = 'none';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      newWin = { closed: true };
+    } catch (e) { newWin = null; }
+  } else {
+    newWin = window.open(url, 'qq_' + qq, 'width=500,height=400');
+  }
+  var rec = { win: newWin, qq: qq, url: url, status: 'opened', idx: idx, closedByTimer: false, protocolMode: isProto, closeTimer: null };
+  if (newWin) {
+    openedWindows.push(rec);
+    unmarkFailedQQ(qq);
+    addSuccessQQ(qq);
+    if (autoCloseEnabled && !autoCollectCloseEnabled && !isProto) {
+      rec.closeTimer = setTimeout(function () {
+        try {
+          if (rec.win && !rec.win.closed) { rec.win.close(); rec.status = 'closed_timer'; updateQueueItemStatus(idx, '到时关闭', 'status-skip'); }
+        } catch (e) {}
+      }, bcStayTime * 1000);
+    }
+    updateQueueItemStatus(idx, isProto ? '已重开调起' : '已重新打开', 'status-sent');
+  } else if (!isProto) {
+    rec.status = 'blocked';
+    markFailedQQ(qq);
+    updateQueueItemStatus(idx, '未弹出(拦截)', 'status-failed');
+  }
   // 更新刷新次数
   refreshCounts[qq] = (refreshCounts[qq] || 0) + 1;
   var cntEl = document.getElementById('rfcnt-' + idx);
   if (cntEl) {
     cntEl.textContent = refreshCounts[qq];
   }
-  // 自动拷贝任务标签到剪贴板
-  if (taskLabel) {
+  // 自动拷贝剪贴板：优先复制询价语句（方便直接粘贴到会话），无询价语句时回退任务标签
+  var inqEl = document.getElementById('inquiry-text');
+  var inqTxt = inqEl ? String(inqEl.value || '').trim() : '';
+  if (inqTxt) {
+    try { copyText(inqTxt, '已复制询价语句，可直接粘贴'); } catch (e) {}
+  } else if (taskLabel) {
     copyText(taskLabel, '已复制: ' + taskLabel);
   }
 }
@@ -1315,11 +2732,13 @@ function refreshSingleQQ(qq, idx) {
 function closeSingleQQ(qq, idx) {
   for (var i = 0; i < openedWindows.length; i++) {
     if (openedWindows[i].qq === qq) {
+      if (openedWindows[i].closeTimer) { clearTimeout(openedWindows[i].closeTimer); }
       try {
         if (openedWindows[i].win && !openedWindows[i].win.closed) {
           openedWindows[i].win.close();
         }
       } catch(e) {}
+      openedWindows[i].status = 'closed_user';
       openedWindows.splice(i, 1);
       break;
     }
@@ -1334,37 +2753,29 @@ function closeSingleQQ(qq, idx) {
 
 // ─── collect failed QQs ──────────────────────────────────────────────────────
 function collectFailedQQs() {
-  // 收集窗口还开着的 QQ（用户没关 = QQ 可能没调起来）
+  // 仅当用户主动点击时才收集：把当前仍开着的窗口加入待核查（例如里面显示「无法访问」页面）
   let newFailedQQs = [];
   openedWindows.forEach(function(item) {
+    if (item.protocolMode || item.status !== 'opened') return;
     try {
       if (item.win && !item.win.closed) {
-        if (!failedQQs.includes(item.qq)) {
-          newFailedQQs.push(item.qq);
-        }
+        if (!failedQQs.includes(item.qq)) newFailedQQs.push(item.qq);
       }
     } catch(e) {}
   });
 
-  // 累加到失败列表
   failedQQs = failedQQs.concat(newFailedQQs);
-
-  // 更新失败列表 UI
+  newFailedQQs.forEach(function (q) { removeSuccessQQ(q); });
   renderFailedList();
 
-  // 更新处理队列中的状态
   failedQQs.forEach(function(qq) {
     const idx = bcQueue.indexOf(qq);
     if (idx !== -1) {
-      const statusEl = document.getElementById('bcstatus-' + idx);
-      if (statusEl) {
-        statusEl.textContent = '失败';
-        statusEl.className = 'qq-status status-failed';
-      }
+      updateQueueItemStatus(idx, '待核查', 'status-failed');
     }
   });
 
-  toast('收集到 ' + failedQQs.length + ' 个失败的 QQ');
+  toast('已把 ' + newFailedQQs.length + ' 个仍开着的窗口标记为待核查（共 ' + failedQQs.length + ' 个）');
 }
 
 function renderFailedList() {
@@ -1380,11 +2791,38 @@ function renderFailedList() {
   card.style.display = '';
   count.textContent = failedQQs.length + ' 个';
 
-  let html = '';
+  list.innerHTML = '';
   failedQQs.forEach(function(qq) {
-    html += '<span class="failed-qq-item">' + qq + '</span>';
+    var item = document.createElement('div');
+    item.className = 'failed-qq-item clickable-fail';
+    item.setAttribute('data-fail-qq', qq);
+    var num = document.createElement('b');
+    num.textContent = qq;
+    item.title = '单击复制 QQ 号（复制过的会显示已复制标签）（原因：' + (failReasonMap[qq] || '未弹出/待核查') + '）';
+    item.appendChild(num);
+    if (isQQCopied(qq)) {
+      item.classList.add('is-copied');
+      var ctag = document.createElement('span');
+      ctag.className = 'fail-opened-tag copied-tag';
+      ctag.textContent = '✔ 已复制';
+      item.appendChild(ctag);
+    }
+    item.onclick = function () {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(qq).catch(function () {});
+      } catch (e) {}
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = qq; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+      } catch (e2) {}
+      markQQCopied(qq);
+      toast('已复制 QQ：' + qq);
+    };
+    list.appendChild(item);
   });
-  list.innerHTML = html;
+  if (typeof updateSeqUI === 'function') updateSeqUI();
 }
 
 function copyFailedQQs() {
@@ -1392,7 +2830,7 @@ function copyFailedQQs() {
     toast('没有失败的 QQ');
     return;
   }
-  copyText(failedQQs.join('\n'), '已复制 ' + failedQQs.length + ' 个失败的 QQ');
+  copyText(failedQQs.join('\n'), '已复制 ' + failedQQs.length + ' 个待核查/未弹出的 QQ');
 }
 
 function clearFailedList() {
@@ -1402,35 +2840,154 @@ function clearFailedList() {
 }
 
 function resetBroadcast() {
+  window.__doneModalShown = false;
   bcRunning = false;
   bcQueue = [];
   bcIndex = 0;
   bcMode = 'session';
   openedWindows = [];
-  // 不清空 failedQQs，保持累加
+  // 不清空 failedQQs，保持累加（外部单批内部重置语义不变）
   taskLabel = ''; // 清空任务标签
+  window.currentModel = '';
+  var archiveModelInput = document.getElementById('archive-model-input');
+  if (archiveModelInput) archiveModelInput.value = '';
   document.getElementById('bc-stats').style.display = 'none';
   document.getElementById('bc-progress-wrap').style.display = 'none';
-  document.getElementById('bc-qq-items').innerHTML = '';
+  successQQs = [];
+  seqPointers.success = -1;
+  renderSuccessQQList();
+  if (typeof failReasonMap !== 'undefined') { Object.keys(failReasonMap).forEach(function(k){ if (failedQQs.indexOf(k) === -1) delete failReasonMap[k]; }); }
   document.getElementById('bc-start-btn').textContent = '▶ 打开临时会话';
   document.getElementById('bc-start-btn').disabled = false;
   document.getElementById('bc-start-btn').style.display = '';
   document.getElementById('bc-collect-btn').style.display = 'none';
   document.getElementById('failed-list-card').style.display = 'none';
-  document.getElementById('task-label-card').style.display = 'none'; // 隐藏任务标签卡片
+  if (typeof updateTaskLabelUI === 'function') updateTaskLabelUI();
+}
+
+function saveImportSnapshot() {
+  try {
+    var inqEl = document.getElementById('inquiry-text');
+    var snap = {
+      qqsText: (document.getElementById('bc-qq-list') || {}).value || '',
+      taskLabel: taskLabel || '',
+      inquiry: inqEl ? inqEl.value : '',
+      model: window.currentModel || '',
+      archiveModel: (document.getElementById('archive-model-input') || {}).value || ''
+    };
+    window.__importSnapshot = snap;
+    try { sessionStorage.setItem('uniqq_open_snapshot_v1', JSON.stringify(snap)); } catch (e) {}
+  } catch (e) {}
+}
+window.saveImportSnapshot = saveImportSnapshot;
+
+function _readImportSnapshot() {
+  if (window.__importSnapshot && (window.__importSnapshot.qqsText || window.__importSnapshot.taskLabel || window.__importSnapshot.inquiry)) {
+    return window.__importSnapshot;
+  }
+  try {
+    var s = JSON.parse(sessionStorage.getItem('uniqq_open_snapshot_v1') || 'null');
+    if (s && (s.qqsText || s.taskLabel || s.inquiry)) { window.__importSnapshot = s; return s; }
+  } catch (e) {}
+  return null;
+}
+
+function resetToInitialState() {
+  // 先保存未导入情况下用户当前手动录入的内容，以防 resetBroadcast 清空 taskLabel
+  var curQq = (document.getElementById('bc-qq-list') || {}).value || '';
+  var curLabel = taskLabel || '';
+  var curModel = window.currentModel || '';
+  var curArchModel = (document.getElementById('archive-model-input') || {}).value || '';
+
+  window.__doneModalShown = false;
+  if (typeof stopAutoSeqRun === 'function') stopAutoSeqRun(false);
+  try {
+    openedWindows.forEach(function (item) {
+      if (item.closeTimer) { clearTimeout(item.closeTimer); item.closeTimer = null; }
+      try { if (item.win && !item.protocolMode && !item.win.closed) item.win.close(); } catch (e) {}
+    });
+  } catch (e) {}
+  if (typeof resetBroadcast === 'function') resetBroadcast();
+  failedQQs = [];
+  failReasonMap = {};
+  refreshCounts = {};
+  seqPointers.success = -1;
+  seqPointers.fail = -1;
+
+  // 清掉当前作用域的「已打开」标记，恢复成刚打开时未点击的状态
+  try {
+    var cMap = _readClickedMap();
+    delete cMap[_qqModelScopeKey()];
+    localStorage.setItem(CLICKED_QQ_STORE_KEY, JSON.stringify(cMap));
+    var cpMap = _readCopiedMap();
+    delete cpMap[_qqModelScopeKey()];
+    localStorage.setItem(COPIED_QQ_STORE_KEY, JSON.stringify(cpMap));
+  } catch (e) {}
+
+  var snap = _readImportSnapshot();
+  if (snap) {
+    // 有导入快照：恢复到刚刚打开导入参数时的 QQ 列表、任务标签、询价语句
+    document.getElementById('bc-qq-list').value = snap.qqsText || '';
+    taskLabel = snap.taskLabel || '';
+    window.currentModel = snap.model || '';
+    document.getElementById('archive-model-input').value = snap.archiveModel || snap.model || '';
+    if (typeof window.setInquiryText === 'function') window.setInquiryText(snap.inquiry || '');
+  } else {
+    // 手动录入无导入快照：保留原有 QQ 列表、任务与询价语句不抹空
+    document.getElementById('bc-qq-list').value = curQq;
+    taskLabel = curLabel;
+    window.currentModel = curModel;
+    document.getElementById('archive-model-input').value = curArchModel;
+  }
+
+  var dm = document.getElementById('done-modal');
+  if (dm) dm.remove();
+  if (typeof closePreviewModal === 'function') closePreviewModal();
+
+  var stBtn = document.getElementById('bc-start-btn');
+  stBtn.textContent = '▶ 打开临时会话';
+  stBtn.disabled = false;
+  stBtn.style.display = '';
+  document.getElementById('bc-close-btn').style.display = 'none';
+  document.getElementById('bc-collect-btn').style.display = 'none';
+  document.getElementById('bc-stats').style.display = 'none';
+  document.getElementById('bc-progress-wrap').style.display = 'none';
+  document.getElementById('bc-progress-fill').style.width = '0%';
+  var pShell = document.getElementById('progress-shell');
+  if (pShell) pShell.style.display = 'none';
+
+  if (typeof renderFailedList === 'function') renderFailedList();
+  document.getElementById('failed-list-card').style.display = 'none';
+  if (typeof renderSuccessQQList === 'function') renderSuccessQQList();
+  if (typeof updateSeqUI === 'function') updateSeqUI();
+  if (typeof updateTaskLabelUI === 'function') updateTaskLabelUI();
+  if (typeof window.refreshQQCountHint === 'function') window.refreshQQCountHint();
+  toast('已重置，已恢复打开时的 QQ、当前任务和询价语句');
 }
 
 // ─── utils ────────────────────────────────────────────────────────────────────
+function getSessionLinkMode() {
+  var el = document.getElementById('bc-session-mode');
+  return el ? el.value : 'wpa3';
+}
+
 function makeURL(qq, mode) {
   mode = mode || 'session';
 
   if (mode === 'add') {
-    // 添加好友链接 - QQ官方添加好友页面
     return 'https://wp.qq.com/wpa/qunwpa#id=3&uin=' + qq;
-  } else {
-    // 临时会话链接 - 使用网页版 wpa.qq.com
+  }
+  var sm = getSessionLinkMode();
+  if (sm === 'precheck') {
     return 'https://wpa.qq.com/msgrd?v=3&uin=' + qq + '&site=qq&menu=yes';
   }
+  if (sm === 'tencent') {
+    return 'tencent://Message/?uin=' + qq + '&menu=yes';
+  }
+  if (sm === 'wpa1') {
+    return 'https://wpa.qq.com/msgrd?V=1&Uin=' + qq + '&Site=qq&Menu=yes';
+  }
+  return 'https://wpa.qq.com/msgrd?v=3&uin=' + qq + '&site=qq&menu=yes';
 }
 function isValidQQ(qq) {
   return /^\d{5,12}$/.test(qq);
@@ -1493,6 +3050,56 @@ document.getElementById('bc-auto-collect-close').addEventListener('change', func
   autoCollectCloseEnabled = this.checked;
   localStorage.setItem('bc_auto_collect_close', autoCollectCloseEnabled);
 });
+document.getElementById('bc-auto-copy-inquiry').checked = autoCopyInquiryEnabled;
+document.getElementById('bc-auto-copy-inquiry').addEventListener('change', function() {
+  autoCopyInquiryEnabled = this.checked;
+  localStorage.setItem('bc_auto_copy_inquiry', autoCopyInquiryEnabled);
+});
+(function initAutoSeqSettings() {
+  var cb = document.getElementById('bc-auto-seq-run');
+  var iv = document.getElementById('bc-auto-seq-interval');
+  if (!cb || !iv) return;
+  try {
+    cb.checked = localStorage.getItem('bc_auto_seq_run') !== 'false';
+    var sv = parseFloat(localStorage.getItem('bc_auto_seq_interval'));
+    iv.value = (sv >= 1 && sv <= 600) ? String(sv) : '3';
+  } catch (e) { cb.checked = true; iv.value = '3'; }
+  cb.addEventListener('change', function () {
+    try { localStorage.setItem('bc_auto_seq_run', this.checked ? 'true' : 'false'); } catch (e) {}
+    if (!this.checked) stopAutoSeqRun(true);
+    else toast('已开启自动连续执行临时会话（每批间隔 ' + (getAutoSeqIntervalMs() / 1000) + ' 秒）');
+  });
+  iv.addEventListener('change', function () {
+    var v = parseFloat(this.value);
+    if (isNaN(v) || v < 1) v = 3;
+    if (v > 600) v = 600;
+    this.value = String(v);
+    try { localStorage.setItem('bc_auto_seq_interval', String(v)); } catch (e) {}
+  });
+})();
+(function initSessionModeSelect() {
+  var sel = document.getElementById('bc-session-mode');
+  if (!sel) return;
+  try {
+    var saved = localStorage.getItem('bc_session_link_mode');
+    if (saved && ['precheck', 'wpa3', 'wpa1', 'tencent'].indexOf(saved) !== -1) sel.value = saved;
+    else sel.value = 'precheck';
+  } catch (e) {}
+  sel.addEventListener('change', function () {
+    try { localStorage.setItem('bc_session_link_mode', this.value); } catch (e) {}
+    if (this.value === 'tencent') toast('已切换为 tencent 协议直拉本机 QQ：首次会提示允许打开 QQ，建议勾选「始终允许」');
+  });
+})();
+// ESC / Enter 快捷关闭「已完成」弹窗
+document.addEventListener('keydown', function(e) {
+  var dm = document.getElementById('done-modal');
+  if (dm && (e.key === 'Escape' || e.key === 'Enter')) {
+    e.preventDefault();
+    e.stopPropagation();
+    dm.remove();
+  }
+});
+
 // Alt+R 快捷键：继续打开会话
 document.addEventListener('keydown', function(e) {
   if (e.altKey && e.key === 'r' && !e.ctrlKey && !e.metaKey) {
@@ -1503,6 +3110,618 @@ document.addEventListener('keydown', function(e) {
     }
   }
 });
+</script>
+<script>
+// 外部导入桥：供 IC 采集助手把 QQ 列表和任务名直接填入本页面（不自动开始群发）
+(function () {
+  var INQUIRY_STORAGE_KEY = 'uniqq_inquiry_text';
+
+  var TOPMOST_PREF_KEY = 'uniqq_on_top_pref_v1';
+  window.__winTopmost = true;
+
+  function updateWindowTopmostBtn(on) {
+    window.__winTopmost = !!on;
+    var btn = document.getElementById('topmostToggleBtn');
+    if (!btn) return;
+    btn.classList.toggle('active', !!on);
+    btn.textContent = on ? '📌 置顶中' : '📌 开启置顶';
+    btn.title = on ? '当前窗口置顶在最外层，点击取消置顶' : '当前未置顶，点击将窗口置顶到最外层';
+  }
+
+  function saveTopmostPref(on) {
+    try { localStorage.setItem(TOPMOST_PREF_KEY, on ? '1' : '0'); } catch (e) {}
+  }
+
+  async function applyWindowTopmost(on, silent) {
+    on = !!on;
+    var ok = false;
+    var errMsg = '';
+    try {
+      if (window.pywebview && window.pywebview.api && typeof window.pywebview.api.set_window_on_top === 'function') {
+        var r = await window.pywebview.api.set_window_on_top(on);
+        ok = (r !== false);
+      }
+    } catch (e) { errMsg = e.message || ''; }
+
+    if (!ok) {
+      try {
+        var apiUrl = location.protocol === 'file:' ? 'http://127.0.0.1:8001/api/uniqq/window-topmost' : '/api/uniqq/window-topmost';
+        var resp = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ topmost: on, model: (window.currentModel || '').trim() })
+        });
+        if (resp.ok) {
+          var d = await resp.json();
+          ok = !!(d && d.success);
+          if (d && d.message) errMsg = d.message;
+        } else {
+          errMsg = 'HTTP ' + resp.status;
+        }
+      } catch (e2) { errMsg = e2.message || ''; }
+    }
+
+    if (ok) {
+      updateWindowTopmostBtn(on);
+      saveTopmostPref(on);
+      if (!silent && typeof toast === 'function') toast(on ? '窗口已置顶到最外层' : '已取消窗口置顶');
+      return true;
+    }
+    if (!silent && typeof toast === 'function') toast(errMsg ? ('置顶设置未完成：' + errMsg) : '当前环境不支持窗口置顶（桌面端可原生置顶）');
+    return false;
+  }
+
+  function toggleWindowTopmost() {
+    window.__topmostUserTouched = true;
+    applyWindowTopmost(!window.__winTopmost, false);
+  }
+  window.toggleWindowTopmost = toggleWindowTopmost;
+  window.applyWindowTopmost = applyWindowTopmost;
+  window.syncTopmostOnStartup = syncTopmostOnStartup;
+
+  function syncTopmostOnStartup() {
+    var want = true;
+    try { var p = localStorage.getItem(TOPMOST_PREF_KEY); if (p === '0') want = false; } catch (e) {}
+    updateWindowTopmostBtn(want);
+    setTimeout(function () {
+      if (window.__topmostUserTouched) return;
+      var cur = true;
+      try { cur = localStorage.getItem(TOPMOST_PREF_KEY) !== '0'; } catch (e) {}
+      applyWindowTopmost(cur, true);
+    }, 600);
+  }
+
+  window.addEventListener('pywebviewready', function () {
+    if (window.__topmostUserTouched) return;
+    try { var p2 = localStorage.getItem(TOPMOST_PREF_KEY); applyWindowTopmost(p2 !== '0', true); } catch (e) {}
+  });
+
+  var SOURCE_LINKS_KEY = 'uniqq_source_links_v1';
+
+  function mpnFromTitle(nm) {
+    var s = String(nm || '').trim();
+    return s.indexOf(' | ') !== -1 ? s.split(' | ')[0].trim() : s;
+  }
+
+  function detectSourceFromPayload(payload, name) {
+    var s = String(payload.source || '').trim().toLowerCase();
+    if (s === 'ic' || s === 'hqew') return s;
+    var nm = String(name || '');
+    if (nm.indexOf('华强') !== -1) return 'hqew';
+    if (nm.indexOf('IC网') !== -1 || nm.indexOf('IC') !== -1) return 'ic';
+    return '';
+  }
+
+  function buildSearchUrl(src, model) {
+    if (!model) return '';
+    var enc = encodeURIComponent(model);
+    if (src === 'hqew') return 'https://s.hqew.com/' + enc + '.html';
+    return 'https://www.ic.net.cn/search/' + enc + '.html';
+  }
+
+  function saveAndRenderSourceLinks(model, sources) {
+    var st = { model: String(model || '').trim(), sources: [] };
+    (sources || []).forEach(function (s) {
+      if ((s === 'ic' || s === 'hqew') && st.sources.indexOf(s) === -1) st.sources.push(s);
+    });
+    var wrap = document.getElementById('search-source-links');
+    if (wrap) {
+      wrap.innerHTML = '';
+      if (!st.model || !st.sources.length) {
+        wrap.style.display = 'none';
+      } else {
+        wrap.style.display = 'flex';
+        st.sources.forEach(function (s) {
+          var url = buildSearchUrl(s, st.model);
+          if (!url) return;
+          var a = document.createElement('a');
+          a.className = 'src-link-btn';
+          a.href = url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.setAttribute('data-src-link', s);
+          a.textContent = (s === 'hqew' ? '🔗 华强网搜索直达 ↗' : '🔗 IC网搜索直达 ↗') + '（' + st.model + '）';
+          wrap.appendChild(a);
+        });
+      }
+    }
+    try { localStorage.setItem(SOURCE_LINKS_KEY, JSON.stringify(st)); } catch (e) {}
+  }
+
+  function updateSourceLinksForModel(model, src) {
+    model = String(model || '').trim();
+    var prev = { model: '', sources: [] };
+    try { prev = JSON.parse(localStorage.getItem(SOURCE_LINKS_KEY) || '{"model":"","sources":[]}') || prev; } catch (e) {}
+    var sources = [];
+    if (prev.model && prev.model.toUpperCase() === model.toUpperCase()) {
+      sources = (prev.sources || []).slice();
+    }
+    if (src && sources.indexOf(src) === -1) sources.push(src);
+    saveAndRenderSourceLinks(model, sources);
+  }
+
+  function setInquiryText(text) {
+    var el = document.getElementById('inquiry-text');
+    var val = String(text || '').trim().slice(0, 500);
+    if (el) el.value = val;
+    try { localStorage.setItem(INQUIRY_STORAGE_KEY, val); } catch (e) {}
+  }
+
+  function fallbackCopyInquiry(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    if (typeof toast === 'function') toast('已复制询价语句，可直接粘贴到 QQ');
+  }
+
+  function copyInquiryText() {
+    var el = document.getElementById('inquiry-text');
+    var val = el ? String(el.value || '').trim() : '';
+    if (!val) {
+      if (typeof toast === 'function') toast('暂无可复制的询价语句');
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(val).then(function () {
+        if (typeof toast === 'function') toast('已复制询价语句，可直接粘贴到 QQ');
+      }).catch(function () {
+        fallbackCopyInquiry(val);
+      });
+    } else {
+      fallbackCopyInquiry(val);
+    }
+  }
+  window.copyInquiryText = copyInquiryText;
+  window.setInquiryText = setInquiryText;
+
+  var inquiryInput = document.getElementById('inquiry-text');
+  if (inquiryInput) {
+    inquiryInput.addEventListener('dblclick', function (e) {
+      e.preventDefault();
+      inquiryInput.select();
+      copyInquiryText();
+    });
+    inquiryInput.addEventListener('input', function () {
+      try { localStorage.setItem(INQUIRY_STORAGE_KEY, String(inquiryInput.value || '').slice(0, 500)); } catch (e) {}
+    });
+  }
+
+  function applyImportPayload(payload) {
+    if (!payload) return false;
+    var rawList = Array.isArray(payload.qqs) ? payload.qqs.join('\n') : String(payload.qqs || payload.text || '');
+    var list = parsQQList(rawList);
+    if (!list.length) return false;
+
+    if (typeof closePreviewModal === 'function') closePreviewModal();
+    if (typeof resetBroadcast === 'function') resetBroadcast();
+
+    var name = String(payload.name || '').trim().slice(0, 120);
+    if (name) {
+      taskLabel = name;
+      updateTaskLabelUI();
+    }
+    window.currentModel = String(payload.model || payload.partNumber || payload.keyword || name || '').trim().slice(0, 80);
+    try { document.title = (window.currentModel ? window.currentModel + ' · ' : '') + 'QQ 临时会话工具'; } catch (e) {}
+    var archiveModelInput = document.getElementById('archive-model-input');
+    if (archiveModelInput) archiveModelInput.value = window.currentModel;
+    document.getElementById('bc-qq-list').value = list.join('\n');
+    if (typeof window.refreshQQCountHint === 'function') window.refreshQQCountHint();
+    if (typeof payload.inquiry === 'string' && payload.inquiry.trim()) {
+      setInquiryText(payload.inquiry);
+    }
+    updateSourceLinksForModel(window.currentModel || mpnFromTitle(name), detectSourceFromPayload(payload, name));
+    if (typeof window.saveImportSnapshot === 'function') window.saveImportSnapshot();
+    if (typeof toast === 'function') toast('已导入 ' + list.length + ' 个 QQ：' + (name || '未命名'));
+    return true;
+  }
+
+  function consumeImportHash() {
+    var h = location.hash || '';
+    if (h.indexOf('#icImport=') !== 0) return;
+    try {
+      var payload = JSON.parse(decodeURIComponent(h.slice('#icImport='.length)));
+      if (applyImportPayload(payload)) {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+    } catch (e) {
+      if (typeof toast === 'function') toast('导入参数解析失败');
+    }
+  }
+
+  (function initInquiryBox() {
+    try {
+      var saved = localStorage.getItem(INQUIRY_STORAGE_KEY);
+      if (saved) setInquiryText(saved);
+      var params = new URLSearchParams(location.search);
+      var qInq = params.get('inquiry');
+      if (qInq && qInq.trim()) {
+        setInquiryText(qInq.trim());
+        params.delete('inquiry');
+        var qs = params.toString();
+        history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+      }
+      var rawLinks = localStorage.getItem(SOURCE_LINKS_KEY);
+      if (rawLinks) {
+        var savedL = JSON.parse(rawLinks);
+        if (savedL && savedL.model) saveAndRenderSourceLinks(savedL.model, savedL.sources);
+      }
+    } catch (e) {}
+  })();
+
+  window.applyExternalImport = applyImportPayload;
+  window.addEventListener('hashchange', consumeImportHash);
+  consumeImportHash();
+})();
+</script>
+<script>
+(function () {
+  var pageCreatedAt = (window.performance && performance.timeOrigin) ? Math.round(performance.timeOrigin) : Date.now();
+  var valueEl = document.getElementById('page-age-value');
+  var bannerEl = document.querySelector('.page-age-banner');
+
+  function pad(n) {
+    return n < 10 ? '0' + n : String(n);
+  }
+
+  function formatCreatedTime(ts) {
+    var d = new Date(ts);
+    return '创建于 ' + d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) +
+      ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  }
+
+  function renderPageAge() {
+    var diffSec = Math.max(0, Math.floor((Date.now() - pageCreatedAt) / 1000));
+    var days = Math.floor(diffSec / 86400);
+    var hours = Math.floor((diffSec % 86400) / 3600);
+    var minutes = Math.floor((diffSec % 3600) / 60);
+    var seconds = diffSec % 60;
+    var html = '';
+    if (days > 0) html += days + '<span class="unit">天</span>';
+    html += pad(hours) + '<span class="unit">时</span>' +
+      pad(minutes) + '<span class="unit">分</span>' +
+      pad(seconds) + '<span class="unit" style="margin-right:0;">秒</span>';
+    valueEl.innerHTML = html;
+  }
+
+  bannerEl.title = formatCreatedTime(pageCreatedAt);
+  renderPageAge();
+  setInterval(renderPageAge, 1000);
+})();
+</script>
+<script>
+// 结果归档：按“型号 + 时间”保存每次处理结果到 localStorage，支持分组查看、下载 TXT、导出 CSV/JSON
+window.currentModel = window.currentModel || '';
+(function () {
+  var STORAGE_KEY = 'qq_result_archives_v1';
+  var MAX_RECORDS = 300;
+
+  function loadArchives() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveArchives(list) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, MAX_RECORDS)));
+      return true;
+    } catch (e) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, Math.floor(MAX_RECORDS / 3))));
+        return true;
+      } catch (e2) {
+        if (typeof toast === 'function') toast('归档存储空间不足，请先导出备份后清理归档');
+        return false;
+      }
+    }
+  }
+
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+  function timeParts(ts) {
+    var d = new Date(ts);
+    var date = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    var time = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+    return { timeText: date + ' ' + time, fileTag: date + '_' + time.replace(/:/g, '-') };
+  }
+
+  function safeFileName(name) {
+    return String(name || '未命名型号').replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 80) || '未命名型号';
+  }
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function resolveModel() {
+    var input = document.getElementById('archive-model-input');
+    var manual = input ? input.value.trim() : '';
+    return (manual || window.currentModel || (typeof taskLabel !== 'undefined' ? taskLabel : '') || '未命名型号').slice(0, 80);
+  }
+
+  function downloadFile(filename, content, mime) {
+    var blob = new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 200);
+  }
+
+  function buildRecord(reason, batchStart, batchEnd) {
+    var now = Date.now();
+    var tp = timeParts(now);
+    var queue = (typeof bcQueue !== 'undefined' && Array.isArray(bcQueue)) ? bcQueue.slice() : [];
+    var idx = typeof bcIndex !== 'undefined' ? bcIndex : 0;
+    var total = queue.length || parsQQList(document.getElementById('bc-qq-list').value).length;
+    var done = Math.min(idx, total);
+    var start = typeof batchStart === 'number' ? batchStart : 0;
+    var end = typeof batchEnd === 'number' ? batchEnd : done;
+    var inputQQs = parsQQList(document.getElementById('bc-qq-list').value);
+    var batchQQs = (typeof batchStart === 'number') ? queue.slice(start, end) : (done > 0 ? queue.slice(Math.max(0, done - bcBatchSize), done) : inputQQs);
+    if (!batchQQs.length) batchQQs = inputQQs;
+    var doneQQs = queue.slice(0, done);
+    var fails = (typeof failedQQs !== 'undefined' && Array.isArray(failedQQs)) ? failedQQs.slice() : [];
+    var okSource = doneQQs.length ? doneQQs : batchQQs;
+    var okQQs = (typeof successQQs !== 'undefined') ? okSource.filter(function (q) { return successQQs.indexOf(q) !== -1; }) : okSource.filter(function (q) { return fails.indexOf(q) === -1; });
+    var model = resolveModel();
+
+    return {
+      id: tp.fileTag + '_' + Math.random().toString(36).slice(2, 7),
+      model: model,
+      createdAt: now,
+      timeText: tp.timeText,
+      fileTag: tp.fileTag,
+      reason: reason || '手动保存',
+      modeText: (typeof bcMode !== 'undefined' && bcMode === 'add') ? '添加好友' : '打开临时会话',
+      total: total,
+      done: done,
+      remain: Math.max(0, total - done),
+      rangeText: end > start ? (start + 1) + '-' + end : '0-0',
+      batchQQs: batchQQs,
+      doneQQs: doneQQs,
+      okQQs: okQQs,
+      failQQs: fails
+    };
+  }
+
+  function archiveRecord(rec) {
+    var list = loadArchives();
+    list.unshift(rec);
+    var ok = saveArchives(list);
+    renderArchives();
+    return ok;
+  }
+
+  window.archiveBatchResult = function (startIdx, endIdx, isAllDone) {
+    var reason = isAllDone ? '全部完成（至第 ' + endIdx + ' 个）' : '批次完成（第 ' + (startIdx + 1) + '-' + endIdx + ' 个）';
+    var rec = buildRecord(reason, startIdx, endIdx);
+    if (archiveRecord(rec) && typeof toast === 'function') {
+      toast('已归档：' + rec.model + ' · ' + rec.timeText.slice(11));
+    }
+  };
+
+  window.saveCurrentArchive = function (notify) {
+    var rec = buildRecord('手动保存');
+    if (archiveRecord(rec) && notify && typeof toast === 'function') {
+      toast('已按型号+时间归档：' + rec.model);
+    }
+  };
+
+  function buildArchiveTxt(r) {
+    return [
+      '型号：' + r.model,
+      '归档时间：' + r.timeText,
+      '归档原因：' + r.reason,
+      '处理方式：' + r.modeText,
+      '总计：' + r.total + ' | 已处理：' + r.done + ' | 剩余：' + r.remain + ' | 成功：' + r.okQQs.length + ' | 失败/拦截：' + r.failQQs.length,
+      '',
+      '【本次批次 QQ】(' + r.batchQQs.length + ' 个)',
+      r.batchQQs.join('\n'),
+      '',
+      '【成功打开 QQ】(' + r.okQQs.length + ' 个)',
+      r.okQQs.join('\n'),
+      '',
+      '【失败/拦截 QQ】(' + r.failQQs.length + ' 个)',
+      r.failQQs.join('\n'),
+      ''
+    ].join('\n');
+  }
+
+  window.downloadArchive = function (id) {
+    var r = loadArchives().find(function (item) { return item.id === id; });
+    if (!r) return;
+    downloadFile(safeFileName(r.model) + '_' + r.fileTag + '.txt', buildArchiveTxt(r));
+  };
+
+  window.downloadModelArchives = function (model) {
+    var list = loadArchives().filter(function (item) { return item.model === model; });
+    if (!list.length) return;
+    var content = list.map(buildArchiveTxt).join('\n' + new Array(50).join('=') + '\n\n');
+    downloadFile(safeFileName(model) + '_归档汇总_' + timeParts(Date.now()).fileTag + '.txt', content);
+  };
+
+  window.copyArchiveQQs = function (id, kind) {
+    var r = loadArchives().find(function (item) { return item.id === id; });
+    if (!r) return;
+    var arr = kind === 'fail' ? r.failQQs : (kind === 'batch' ? r.batchQQs : r.okQQs);
+    if (!arr.length) { toast('该分类下没有 QQ'); return; }
+    copyText(arr.join('\n'), '已复制 ' + arr.length + ' 个 QQ（' + r.model + '）');
+  };
+
+  window.restoreArchive = function (id) {
+    var r = loadArchives().find(function (item) { return item.id === id; });
+    if (!r) return;
+    var list = r.doneQQs.length ? r.doneQQs : r.batchQQs;
+    document.getElementById('bc-qq-list').value = list.join('\n');
+    taskLabel = r.model;
+    window.currentModel = r.model;
+    updateTaskLabelUI();
+    document.getElementById('archive-model-input').value = r.model;
+    if (typeof window.saveImportSnapshot === 'function') window.saveImportSnapshot();
+    toast('已载入 ' + list.length + ' 个 QQ，型号：' + r.model);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  window.deleteArchive = function (id) {
+    var list = loadArchives().filter(function (item) { return item.id !== id; });
+    saveArchives(list);
+    renderArchives();
+    toast('已删除该条归档');
+  };
+
+  window.clearAllArchives = function () {
+    if (!loadArchives().length) { toast('归档已经是空的'); return; }
+    if (!confirm('确定清空全部归档记录吗？建议先导出 CSV 或备份 JSON。')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    renderArchives();
+    toast('已清空全部归档');
+  };
+
+  window.exportArchivesCSV = function (model) {
+    var list = loadArchives().filter(function (item) { return !model || item.model === model; });
+    if (!list.length) { toast('没有可导出的归档记录'); return; }
+    function csvCell(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
+    var rows = [['型号', '归档时间', '归档原因', '处理方式', '本批次范围', '总计', '已处理', '剩余', '成功QQ数', '失败QQ数', '成功QQ列表', '失败QQ列表']];
+    list.forEach(function (r) {
+      rows.push([r.model, r.timeText, r.reason, r.modeText, r.rangeText, r.total, r.done, r.remain, r.okQQs.length, r.failQQs.length, r.okQQs.join(' '), r.failQQs.join(' ')]);
+    });
+    var csv = '\ufeff' + rows.map(function (row) { return row.map(csvCell).join(','); }).join('\r\n');
+    var namePart = model ? safeFileName(model) + '_' : '';
+    downloadFile(namePart + '归档汇总_' + timeParts(Date.now()).fileTag + '.csv', csv, 'text/csv;charset=utf-8');
+    toast('已导出 ' + list.length + ' 条归档 CSV');
+  };
+
+  window.exportArchivesJSON = function () {
+    var list = loadArchives();
+    if (!list.length) { toast('暂无归档记录可备份'); return; }
+    downloadFile('QQ会话结果归档备份_' + timeParts(Date.now()).fileTag + '.json', JSON.stringify(list, null, 2), 'application/json;charset=utf-8');
+    toast('已备份 ' + list.length + ' 条归档 JSON');
+  };
+
+  function renderArchives() {
+    var listEl = document.getElementById('archive-list');
+    var badgeEl = document.getElementById('archive-total-badge');
+    if (!listEl) return;
+    var list = loadArchives();
+    badgeEl.textContent = list.length ? ('共 ' + list.length + ' 条记录') : '';
+    if (!list.length) {
+      listEl.innerHTML = '<div class="archive-empty">暂无归档记录，完成一批会话后会自动按“型号 + 时间”保存到这里</div>';
+      return;
+    }
+
+    var groups = {};
+    var order = [];
+    list.forEach(function (r) {
+      if (!groups[r.model]) { groups[r.model] = []; order.push(r.model); }
+      groups[r.model].push(r);
+    });
+
+    var html = '';
+    order.forEach(function (model, gi) {
+      var items = groups[model];
+      html += '<details class="archive-group"' + (gi === 0 ? ' open' : '') + '>' +
+        '<summary class="archive-group-summary">' +
+          '<div><span class="archive-group-model">📦 ' + escapeHtml(model) + '</span>' +
+          '<span class="archive-group-meta">' + items.length + ' 次 · 最新 ' + escapeHtml(items[0].timeText.slice(5)) + '</span></div>' +
+        '</summary>' +
+        '<div style="padding:0 12px 8px;display:flex;gap:6px;">' +
+          '<button class="btn btn-ghost btn-sm" style="padding:4px 10px;font-size:12px;" data-model="' + escapeHtml(model) + '" onclick="downloadModelArchives(this.dataset.model)">下载该型号全部 TXT</button>' +
+          '<button class="btn btn-ghost btn-sm" style="padding:4px 10px;font-size:12px;" data-model="' + escapeHtml(model) + '" onclick="exportArchivesCSV(this.dataset.model)">导出该型号 CSV</button>' +
+        '</div>' +
+        '<div class="archive-items">';
+
+      items.forEach(function (r) {
+        html += '<div class="archive-item">' +
+          '<div class="archive-item-top"><span>' + escapeHtml(r.reason) + ' · ' + escapeHtml(r.modeText) + '</span>' +
+          '<span class="archive-item-time">' + escapeHtml(r.timeText) + '</span></div>' +
+          '<div class="archive-item-stats">处理 ' + r.done + '/' + r.total + '（本批 ' + r.batchQQs.length + '） · 成功 ' + r.okQQs.length + ' · 失败 ' + r.failQQs.length + ' · 剩余 ' + r.remain + '</div>' +
+          '<div class="archive-item-actions">' +
+            '<button class="btn btn-primary" onclick="downloadArchive(\'' + r.id + '\')">下载TXT</button>' +
+            '<button class="btn btn-ghost" onclick="copyArchiveQQs(\'' + r.id + '\',\'ok\')">复制成功QQ</button>' +
+            '<button class="btn btn-ghost" onclick="copyArchiveQQs(\'' + r.id + '\',\'fail\')">复制失败QQ</button>' +
+            '<button class="btn btn-ghost" onclick="restoreArchive(\'' + r.id + '\')">载入列表</button>' +
+            '<button class="btn btn-danger" onclick="deleteArchive(\'' + r.id + '\')">删除</button>' +
+          '</div>' +
+        '</div>';
+      });
+      html += '</div></details>';
+    });
+    listEl.innerHTML = html;
+  }
+
+  renderArchives();
+})();
+</script>
+<script>
+(function () {
+  function refreshQQCountHint() {
+    var el = document.getElementById('bc-qq-list');
+    var hint = document.getElementById('qq-count-hint');
+    if (!el || !hint) return;
+    var n = (typeof parsQQList === 'function') ? parsQQList(el.value).length : 0;
+    hint.textContent = '有效 QQ：' + n + ' 个';
+  }
+  window.refreshQQCountHint = refreshQQCountHint;
+
+  var qqList = document.getElementById('bc-qq-list');
+  if (qqList) qqList.addEventListener('input', refreshQQCountHint);
+
+  var shell = document.getElementById('progress-shell');
+  var stats = document.getElementById('bc-stats');
+  function syncProgressShell() {
+    if (!shell || !stats) return;
+    var statsShown = stats.style.display && stats.style.display !== 'none';
+    shell.style.display = statsShown ? 'block' : 'none';
+  }
+  if (window.MutationObserver && stats) {
+    var ob = new MutationObserver(syncProgressShell);
+    ob.observe(stats, { attributes: true, attributeFilter: ['style'] });
+  }
+
+  refreshQQCountHint();
+  syncProgressShell();
+  if (typeof renderSuccessQQList === 'function') renderSuccessQQList();
+  if (typeof syncTopmostOnStartup === 'function') syncTopmostOnStartup();
+  if (typeof updateTaskLabelUI === 'function') updateTaskLabelUI();
+})();
 </script>
 </body>
 </html>

@@ -54,6 +54,17 @@ No build step or dependencies required - it's a self-contained HTML file with em
 
 **QQ Validation**: `/^\d{5,12}$/` via `isValidQQ()`
 
+## Mandatory Development Rules (本项目强制工作规则)
+
+1. **角色准则**：开发者行为准则见 `SOUL.md`（你是一个优秀的系统开发者）。核心红线：**绝不使用系统级模拟键盘（`keybd_event` 等）向 QQ 输入文字**，绝不在用户真实聊天窗口做盲输测试；修改前先备份 `qq-session-tool.html` 到 `back/`。
+2. **长期记忆与契约**：开始改代码前先读 `MEMORY.md`（页面布局、各列表定稿交互、外部导入桥协议、企点 `getWpaUrl` 预检与 SHA1 签名算法、QQ NT 协议边界实测结论）。注意本工程独立维护，未经用户明确要求不要改外部 ERP（UniUltraOpenPlatForm）工程的文件。
+3. **Bug 日志**：所有 bug 必须记入 `docs/bug_log.md`；**出现 2 次以上的 bug 标为重点重复 bug**，总结根因模式；新增修复必须同步补充回归用例。
+4. **每次修改后必须回归（不可省略）**：修改 `qq-session-tool.html` 或本仓库任何代码后，交付前必须运行：
+   ```bash
+   python tests/regression_test.py
+   ```
+   （若默认 python 无 playwright，使用 `C:/Users/96272/AppData/Local/Programs/Python/Python312/python.exe tests/regression_test.py`）。全部通过（7/7 PASS）才可向用户报告完成。
+
 ## Design System
 
 CSS variables in `:root`:
